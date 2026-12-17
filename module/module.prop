@@ -1,0 +1,7 @@
+id=carrier_spoof
+name=CarrierSpoof
+version=v1.0.0
+versionCode=1
+author=Eraminel01
+description=Per-SIM carrier spoof with WebUI, offline carrier profiles and bundled LSPosed hook.
+updateJson=https://github.com/Eraminel01/CarrierSpoof/releases/latest/download/update.json

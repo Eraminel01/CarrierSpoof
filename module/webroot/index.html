@@ -1,0 +1,3360 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" id="themeColor" content="#fef7ff">
+  <title>CarrierSpoof</title>
+  <link rel="preload" href="GoogleSansRounded.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" type="text/css" href="https://mui.kernelsu.org/internal/insets.css">
+  <link rel="stylesheet" type="text/css" href="https://mui.kernelsu.org/internal/colors.css">
+  <style>
+    @font-face {
+      font-family: "Google Sans Rounded";
+      src: url("GoogleSansRounded.woff") format("woff");
+      font-weight: 1 1000;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      color-scheme: light dark;
+
+      /* Material 3 baseline fallback; KernelSU's internal/colors.css
+         overrides --primary/--surface/... with the device's Material You
+         palette when the manager uses Material / dynamic colors. */
+      --fallback-primary: #6750a4;
+      --fallback-on-primary: #ffffff;
+      --fallback-primary-container: #eaddff;
+      --fallback-on-primary-container: #21005d;
+      --fallback-secondary: #625b71;
+      --fallback-on-secondary: #ffffff;
+      --fallback-secondary-container: #e8def8;
+      --fallback-on-secondary-container: #1d192b;
+      --fallback-tertiary: #7d5260;
+      --fallback-on-tertiary: #ffffff;
+      --fallback-tertiary-container: #ffd8e4;
+      --fallback-on-tertiary-container: #31111d;
+      --fallback-surface: #fef7ff;
+      --fallback-surface-container-lowest: #ffffff;
+      --fallback-surface-container-low: #f7f2fa;
+      --fallback-surface-container: #f3edf7;
+      --fallback-surface-container-high: #ece6f0;
+      --fallback-surface-container-highest: #e6e0e9;
+      --fallback-on-surface: #1d1b20;
+      --fallback-on-surface-variant: #49454f;
+      --fallback-outline: #79747e;
+      --fallback-outline-variant: #cac4d0;
+      --fallback-error: #b3261e;
+      --fallback-error-container: #f9dedc;
+      --fallback-on-error-container: #410e0b;
+      --fallback-success: #146c3f;
+      --fallback-success-container: #b7f5cf;
+      --fallback-on-success-container: #002111;
+      --fallback-warning: #7a5300;
+      --fallback-warning-container: #ffdf9e;
+      --fallback-on-warning-container: #261a00;
+
+      --md-primary: var(--primary, var(--fallback-primary));
+      --md-on-primary: var(--onPrimary, var(--fallback-on-primary));
+      --md-primary-container: var(--primaryContainer, var(--fallback-primary-container));
+      --md-on-primary-container: var(--onPrimaryContainer, var(--fallback-on-primary-container));
+      --md-secondary: var(--secondary, var(--fallback-secondary));
+      --md-on-secondary: var(--onSecondary, var(--fallback-on-secondary));
+      --md-secondary-container: var(--secondaryContainer, var(--fallback-secondary-container));
+      --md-on-secondary-container: var(--onSecondaryContainer, var(--fallback-on-secondary-container));
+      --md-tertiary: var(--tertiary, var(--fallback-tertiary));
+      --md-on-tertiary: var(--onTertiary, var(--fallback-on-tertiary));
+      --md-tertiary-container: var(--tertiaryContainer, var(--fallback-tertiary-container));
+      --md-on-tertiary-container: var(--onTertiaryContainer, var(--fallback-on-tertiary-container));
+      --md-surface: var(--surface, var(--fallback-surface));
+      --md-surface-container-lowest: var(--surfaceContainerLowest, var(--fallback-surface-container-lowest));
+      --md-surface-container-low: var(--surfaceContainerLow, var(--fallback-surface-container-low));
+      --md-surface-container: var(--surfaceContainer, var(--fallback-surface-container));
+      --md-surface-container-high: var(--surfaceContainerHigh, var(--fallback-surface-container-high));
+      --md-surface-container-highest: var(--surfaceContainerHighest, var(--fallback-surface-container-highest));
+      --md-on-surface: var(--onSurface, var(--fallback-on-surface));
+      --md-on-surface-variant: var(--onSurfaceVariant, var(--fallback-on-surface-variant));
+      --md-outline: var(--outline, var(--fallback-outline));
+      --md-outline-variant: var(--outlineVariant, var(--fallback-outline-variant));
+      --md-error: var(--error, var(--fallback-error));
+      --md-error-container: var(--errorContainer, var(--fallback-error-container));
+      --md-on-error-container: var(--onErrorContainer, var(--fallback-on-error-container));
+      --md-success: var(--primary, var(--fallback-success));
+      --md-success-container: var(--secondaryContainer, var(--fallback-success-container));
+      --md-on-success-container: var(--onSecondaryContainer, var(--fallback-on-success-container));
+      --md-warning: var(--tertiary, var(--fallback-warning));
+      --md-warning-container: var(--tertiaryContainer, var(--fallback-warning-container));
+      --md-on-warning-container: var(--onTertiaryContainer, var(--fallback-on-warning-container));
+
+      --font-sans: "Google Sans Rounded", "Google Sans", "Roboto", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --shape-sm: 16px;
+      --shape-md: 24px;
+      --shape-lg: 30px;
+      --shape-xl: 40px;
+      --shape-full: 999px;
+      --motion-spring: cubic-bezier(.3, 1.3, .5, 1);
+      --motion-spring-soft: cubic-bezier(.34, 1.45, .64, 1);
+      --motion-standard: cubic-bezier(.2, 0, 0, 1);
+
+      /* Hero tone: light mode uses a solid primary block; dark mode drops to
+         the calmer primary container so a large area never glares. */
+      --hero-bg: var(--md-primary);
+      --hero-fg: var(--md-on-primary);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --fallback-primary: #d0bcff;
+        --fallback-on-primary: #381e72;
+        --fallback-primary-container: #4f378b;
+        --fallback-on-primary-container: #eaddff;
+        --fallback-secondary: #ccc2dc;
+        --fallback-on-secondary: #332d41;
+        --fallback-secondary-container: #4a4458;
+        --fallback-on-secondary-container: #e8def8;
+        --fallback-tertiary: #efb8c8;
+        --fallback-on-tertiary: #492532;
+        --fallback-tertiary-container: #633b48;
+        --fallback-on-tertiary-container: #ffd8e4;
+        --fallback-surface: #141218;
+        --fallback-surface-container-lowest: #0f0d13;
+        --fallback-surface-container-low: #1d1b20;
+        --fallback-surface-container: #211f26;
+        --fallback-surface-container-high: #2b2930;
+        --fallback-surface-container-highest: #36343b;
+        --fallback-on-surface: #e6e0e9;
+        --fallback-on-surface-variant: #cac4d0;
+        --fallback-outline: #938f99;
+        --fallback-outline-variant: #49454f;
+        --fallback-error: #f2b8b5;
+        --fallback-error-container: #8c1d18;
+        --fallback-on-error-container: #f9dedc;
+        --fallback-success: #8bd8a9;
+        --fallback-success-container: #005231;
+        --fallback-on-success-container: #b7f5cf;
+        --fallback-warning: #ffd08a;
+        --fallback-warning-container: #5c4100;
+        --fallback-on-warning-container: #ffdf9e;
+
+        --hero-bg: var(--md-primary-container);
+        --hero-fg: var(--md-on-primary-container);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--md-surface);
+      color: var(--md-on-surface);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body, button, input, label {
+      touch-action: manipulation;
+    }
+
+    ::selection {
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+    }
+
+    body {
+      min-height: 100vh;
+      padding: calc(14px + var(--window-inset-top, var(--safe-area-inset-top, env(safe-area-inset-top, 0px)))) 0 calc(28px + var(--window-inset-bottom, var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))));
+      overflow-x: hidden;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 8px;
+      left: 8px;
+      z-index: 100;
+      padding: 10px 14px;
+      border-radius: var(--shape-full);
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+      font-weight: 500;
+      font-size: 13px;
+      text-decoration: none;
+      transform: translateY(-200%);
+      transition: transform .2s var(--motion-standard);
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+      outline: 3px solid var(--md-primary);
+      outline-offset: 2px;
+    }
+
+    main {
+      width: min(720px, 100%);
+      margin: 0 auto;
+      padding: 0 calc(16px + var(--window-inset-right, env(safe-area-inset-right, 0px))) 0 calc(16px + var(--window-inset-left, env(safe-area-inset-left, 0px)));
+      display: grid;
+      gap: 18px;
+      align-content: start;
+    }
+
+    /* ── Top bar ─────────────────────────────────────────────── */
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 2px 0 0;
+    }
+
+    .identity {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 26px;
+      line-height: 1.02;
+      font-weight: 600;
+      letter-spacing: -.02em;
+      text-wrap: balance;
+    }
+
+    .sub {
+      margin: 3px 0 0;
+      color: var(--md-on-surface-variant);
+      font-size: 12.5px;
+      line-height: 1.3;
+      font-weight: 400;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: none;
+    }
+
+    .version-chip {
+      padding: 6px 4px;
+      color: var(--md-on-surface-variant);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .01em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .icon-button {
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      border: none;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: var(--md-surface-container-high);
+      color: var(--md-on-surface-variant);
+      cursor: pointer;
+      transition: transform .3s var(--motion-spring), border-radius .3s var(--motion-spring), background-color .2s var(--motion-standard), opacity .2s var(--motion-standard);
+    }
+
+    .icon-button svg { width: 22px; height: 22px; }
+
+    .icon-button:active:not(:disabled) {
+      transform: scale(.92);
+      border-radius: 50%;
+    }
+
+    .icon-button:disabled { opacity: .4; cursor: default; }
+
+    /* ── Hero: the single focal block ────────────────────────── */
+
+    .hero-card {
+      --hero-tile: rgba(255, 255, 255, .12);
+      --hero-tile: color-mix(in srgb, var(--hero-fg) 10%, transparent);
+      --hero-muted: var(--hero-fg);
+      --hero-muted: color-mix(in srgb, var(--hero-fg) 95%, var(--hero-bg));
+      background-color: var(--hero-bg);
+      color: var(--hero-fg);
+      border-radius: var(--shape-xl);
+      padding: 22px 20px 20px;
+      display: grid;
+      gap: 18px;
+      transition: background-color .3s var(--motion-standard), color .3s var(--motion-standard), border-radius .55s var(--motion-spring);
+    }
+
+    .hero-card.paused {
+      --hero-bg: var(--md-surface-container-high);
+      --hero-fg: var(--md-on-surface);
+      --hero-tile: var(--md-surface-container-lowest);
+      --hero-muted: var(--md-on-surface-variant);
+      border-radius: 28px;
+    }
+
+    .hero-head { min-width: 0; }
+
+    .hero-head h2 {
+      margin: 0;
+      font-size: clamp(30px, 8.6vw, 39px);
+      line-height: 1.02;
+      font-weight: 600;
+      letter-spacing: -.02em;
+      text-wrap: balance;
+    }
+
+    .hero-sub {
+      margin: 8px 0 0;
+      font-size: 14px;
+      line-height: 1.42;
+      font-weight: 400;
+      color: var(--hero-muted);
+      max-width: 46ch;
+      text-wrap: pretty;
+      transition: color .3s var(--motion-standard);
+    }
+
+    .slots {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .slot-card {
+      background-color: var(--hero-tile);
+      color: var(--hero-fg);
+      border-radius: 24px;
+      padding: 13px 13px 14px;
+      min-width: 0;
+      transition: background-color .3s var(--motion-standard), color .3s var(--motion-standard), border-radius .5s var(--motion-spring);
+    }
+
+    .hero-card.paused .slot-card { border-radius: 18px; }
+
+    .slot-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .slot-label {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .01em;
+      color: var(--hero-muted);
+      white-space: nowrap;
+      transition: color .3s var(--motion-standard);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 0;
+      border-radius: var(--shape-full);
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: 0;
+      white-space: nowrap;
+      color: var(--hero-fg);
+      transition: background-color .3s var(--motion-standard), color .3s var(--motion-standard);
+    }
+
+    .chip.ok::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      flex: none;
+    }
+
+    .chip.empty {
+      color: var(--hero-muted);
+    }
+
+    .chip.empty::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 2px currentColor;
+      flex: none;
+    }
+
+    /* Only "not matched" needs a colored surface so it reads as actionable. */
+    .chip.real {
+      padding: 4px 9px;
+      background: var(--md-tertiary-container);
+      color: var(--md-on-tertiary-container);
+    }
+
+    .slot-values {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .slot-values code {
+      font-family: var(--font-sans);
+      font-size: clamp(26px, 7.2vw, 34px);
+      line-height: 1.05;
+      font-weight: 600;
+      letter-spacing: -.02em;
+      color: inherit;
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+
+    /* Inverted tag keeps AA contrast against the tonal tile in every state. */
+    .iso-chip {
+      padding: 3px 7px;
+      border-radius: 9px;
+      background-color: var(--hero-fg);
+      color: var(--hero-bg);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: .01em;
+      flex: none;
+      transition: background-color .3s var(--motion-standard), color .3s var(--motion-standard);
+    }
+
+    .slot-state {
+      margin-top: 7px;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.3;
+      color: var(--hero-muted);
+      transition: color .3s var(--motion-standard);
+    }
+
+    /* ── Sections on the page surface ────────────────────────── */
+
+    .section {
+      display: grid;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 4px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.15;
+      font-weight: 600;
+      letter-spacing: -.015em;
+      text-wrap: balance;
+    }
+
+    .panel {
+      background: var(--md-surface-container-low);
+      border-radius: var(--shape-lg);
+      padding: 16px 16px 18px;
+      min-width: 0;
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+      gap: 10px;
+    }
+
+    .sim-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding: 0 2px;
+    }
+
+    .sim-title {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -.01em;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 92px;
+      gap: 10px;
+      align-items: end;
+    }
+
+    label.field {
+      display: grid;
+      gap: 6px;
+      min-width: 0;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .005em;
+      color: var(--md-on-surface-variant);
+    }
+
+    .field-label {
+      display: block;
+      min-height: 16px;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+
+    .field-hint {
+      font-weight: 500;
+      opacity: .72;
+      white-space: nowrap;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      min-width: 0;
+      min-height: 54px;
+      border: 2px solid transparent;
+      border-radius: var(--shape-sm);
+      background-color: var(--md-surface-container-highest);
+      color: var(--md-on-surface);
+      padding: 12px 14px;
+      font-family: var(--font-sans);
+      font-size: 17px;
+      font-weight: 500;
+      letter-spacing: .005em;
+      font-variant-numeric: tabular-nums;
+      transition: background-color .2s var(--motion-standard), border-color .2s var(--motion-standard), box-shadow .2s var(--motion-standard), color .2s var(--motion-standard), opacity .2s var(--motion-standard);
+    }
+
+    input[type="text"]::placeholder {
+      color: var(--md-on-surface-variant);
+      opacity: .55;
+      font-weight: 400;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--md-primary);
+      background-color: var(--md-surface-container-lowest);
+      box-shadow: 0 0 0 3px var(--md-primary-container);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--md-primary) 22%, transparent);
+    }
+
+    input[type="text"]:disabled {
+      opacity: .5;
+      background-color: var(--md-surface-container);
+      cursor: not-allowed;
+    }
+
+    .field:has(input:disabled) .field-label { opacity: .55; }
+
+    /* ── Checkbox row ────────────────────────────────────────── */
+
+    .check {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--md-on-surface);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .same-row {
+      min-height: 48px;
+      margin: 0 0 12px;
+      padding: 8px 12px;
+      border-radius: var(--shape-sm);
+      background: var(--md-surface-container-high);
+      transition: background-color .2s var(--motion-standard);
+    }
+
+    .check input,
+    .switch input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: 0;
+      padding: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .checkbox-box {
+      width: 22px;
+      height: 22px;
+      border: 2px solid var(--md-outline);
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      flex: none;
+      color: var(--md-on-primary);
+      transition: background-color .2s var(--motion-standard), border-color .2s var(--motion-standard), border-radius .35s var(--motion-spring-soft), transform .35s var(--motion-spring-soft);
+    }
+
+    .checkbox-box svg {
+      width: 14px;
+      height: 14px;
+      opacity: 0;
+      transform: scale(.5);
+      transition: opacity .16s var(--motion-standard), transform .32s var(--motion-spring-soft);
+    }
+
+    .check input:checked + .checkbox-box {
+      background: var(--md-primary);
+      border-color: var(--md-primary);
+      border-radius: 9px;
+    }
+
+    .check input:checked + .checkbox-box svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .check input:focus-visible + .checkbox-box {
+      outline: 3px solid var(--md-primary);
+      outline-offset: 2px;
+    }
+
+    /* ── Switch ──────────────────────────────────────────────── */
+
+    .switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      cursor: pointer;
+      user-select: none;
+      flex: none;
+    }
+
+    .switch-track {
+      position: relative;
+      width: 56px;
+      height: 34px;
+      border-radius: var(--shape-full);
+      border: 2px solid var(--md-outline);
+      background: var(--md-surface-container-highest);
+      flex: none;
+      transition: background-color .2s var(--motion-standard), border-color .2s var(--motion-standard);
+    }
+
+    .switch-thumb {
+      position: absolute;
+      top: 50%;
+      left: 7px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--md-outline);
+      transform: translateY(-50%);
+      transition: left .34s var(--motion-spring-soft), width .34s var(--motion-spring-soft), height .34s var(--motion-spring-soft), background-color .2s var(--motion-standard);
+    }
+
+    .switch input:checked + .switch-track {
+      background: var(--md-primary);
+      border-color: var(--md-primary);
+    }
+
+    .switch input:checked + .switch-track .switch-thumb {
+      left: 25px;
+      width: 24px;
+      height: 24px;
+      background: var(--md-on-primary);
+    }
+
+    .switch input:focus-visible + .switch-track {
+      outline: 3px solid var(--md-primary);
+      outline-offset: 3px;
+    }
+
+    .switch-label {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    /* ── Carrier-name option group ───────────────────────────── */
+
+    .name-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .option-copy { min-width: 0; }
+
+    .option-title {
+      display: block;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -.01em;
+      color: var(--md-on-surface);
+    }
+
+    .option-sub {
+      margin-top: 4px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      font-weight: 400;
+      color: var(--md-on-surface-variant);
+      text-wrap: pretty;
+    }
+
+    .operator-field {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--md-outline-variant);
+      border-top-color: color-mix(in srgb, var(--md-outline-variant) 70%, transparent);
+      transition: opacity .25s var(--motion-standard);
+    }
+
+    .operator-field .option-sub {
+      margin-top: 0;
+      margin-bottom: 0;
+      font-size: 12px;
+    }
+
+    .operator-field.is-disabled {
+      opacity: .5;
+      pointer-events: none;
+    }
+
+    /* The group already dims as a whole; keep its fields/labels undimmed.
+       SIM 2 can also be disabled on its own by "Same as SIM 1" while the
+       group is active, where the regular disabled styling still applies. */
+    .operator-field.is-disabled input[type="text"]:disabled,
+    .operator-field.is-disabled .field-label { opacity: 1; }
+
+    /* ── Actions & feedback ──────────────────────────────────── */
+
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .button {
+      min-height: 56px;
+      padding: 0 14px;
+      border: none;
+      border-radius: var(--shape-full);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: transform .34s var(--motion-spring), border-radius .34s var(--motion-spring), background-color .2s var(--motion-standard), opacity .2s var(--motion-standard);
+    }
+
+    .button svg { width: 19px; height: 19px; flex: none; }
+
+    /* Both labels share one grid cell, so the button content keeps the width
+       of the longer string and never jumps when the label swaps. */
+    .button-label {
+      display: inline-grid;
+      align-items: center;
+      justify-items: center;
+    }
+
+    .button-label > span {
+      grid-area: 1 / 1;
+      white-space: nowrap;
+      transition: opacity .15s var(--motion-standard);
+    }
+
+    .button-label .label-busy { opacity: 0; visibility: hidden; }
+    .button.is-loading .label-idle { opacity: 0; visibility: hidden; }
+    .button.is-loading .label-busy { opacity: 1; visibility: visible; }
+
+    .button:active:not(:disabled) {
+      transform: scale(.965);
+      border-radius: 20px;
+    }
+
+    /* M3 Expressive loading: the working icon morphs between shapes (circle →
+       squircle → blob) while rotating; siblings stay dimmed and disabled. The
+       svg box keeps its size, so nothing reflows. */
+    .button.is-loading:disabled,
+    .icon-button.is-loading:disabled {
+      opacity: 1;
+      cursor: progress;
+    }
+
+    .button.is-loading > svg,
+    .icon-button.is-loading svg {
+      background: currentColor;
+      overflow: hidden;
+      animation: m3e-morph 1.8s cubic-bezier(.45, 0, .55, 1) infinite;
+    }
+
+    .button.is-loading > svg > *,
+    .icon-button.is-loading svg > * { display: none; }
+
+    @keyframes m3e-morph {
+      0%   { border-radius: 50%; transform: rotate(0deg) scale(1); }
+      12%  { border-radius: 44% 56% 58% 42% / 48% 42% 58% 52%; transform: rotate(40deg) scale(1.07); }
+      25%  { border-radius: 30%; transform: rotate(90deg) scale(.94); }
+      37%  { border-radius: 60% 40% 46% 54% / 42% 58% 42% 58%; transform: rotate(135deg) scale(1.08); }
+      50%  { border-radius: 50%; transform: rotate(180deg) scale(.92); }
+      62%  { border-radius: 38% 62% 60% 40% / 56% 44% 56% 44%; transform: rotate(225deg) scale(1.07); }
+      75%  { border-radius: 30%; transform: rotate(270deg) scale(.95); }
+      87%  { border-radius: 55% 45% 42% 58% / 44% 60% 40% 56%; transform: rotate(315deg) scale(1.06); }
+      100% { border-radius: 50%; transform: rotate(360deg) scale(1); }
+    }
+
+    .button.primary {
+      background-color: var(--md-primary);
+      color: var(--md-on-primary);
+    }
+
+    .button.tonal {
+      background-color: var(--md-secondary-container);
+      color: var(--md-on-secondary-container);
+    }
+
+    .button:disabled {
+      opacity: .45;
+      cursor: default;
+      transform: none;
+    }
+
+    @media (hover: hover) {
+      .button.primary:hover:not(:disabled) {
+        background-color: color-mix(in srgb, var(--md-primary) 88%, var(--md-on-primary));
+      }
+      .button.tonal:hover:not(:disabled) {
+        background-color: color-mix(in srgb, var(--md-secondary-container) 86%, var(--md-on-secondary-container));
+      }
+      .icon-button:hover:not(:disabled) {
+        background-color: color-mix(in srgb, var(--md-surface-container-high) 86%, var(--md-on-surface-variant));
+      }
+      .check:hover input:not(:checked) + .checkbox-box,
+      .switch:hover input:not(:checked) + .switch-track {
+        border-color: var(--md-primary);
+      }
+    }
+
+    .button:focus-visible,
+    .icon-button:focus-visible {
+      outline: 3px solid var(--md-primary);
+      outline-offset: 3px;
+    }
+
+    .message {
+      display: none;
+      padding: 13px 16px;
+      border-radius: 20px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      font-weight: 500;
+      word-break: break-word;
+    }
+
+    .message.show {
+      display: block;
+      animation: message-in .3s var(--motion-standard) both;
+    }
+
+    .message.ok {
+      background: var(--md-success-container);
+      color: var(--md-on-success-container);
+    }
+
+    .message.warn {
+      background: var(--md-error-container);
+      color: var(--md-on-error-container);
+    }
+
+    @keyframes message-in {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    /* ── System properties ───────────────────────────────────── */
+
+    .props {
+      display: grid;
+      gap: 0;
+      background: var(--md-surface-container-low);
+      border-radius: var(--shape-lg);
+      padding: 4px 16px;
+      overflow: hidden;
+    }
+
+    .prop-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 14px;
+      padding: 12px 2px;
+      border-bottom: 1px solid var(--md-outline-variant);
+      border-bottom-color: color-mix(in srgb, var(--md-outline-variant) 65%, transparent);
+      font-size: 12.5px;
+    }
+
+    .prop-row:last-child { border-bottom: none; }
+
+    /* The key keeps its full width; the value takes the leftover space and
+       wraps there first (rows stack below 345px instead). */
+    .prop-row span {
+      flex: 0 0 auto;
+      max-width: 100%;
+      color: var(--md-on-surface-variant);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    .prop-row code {
+      flex: 1 1 0;
+      min-width: 0;
+      color: var(--md-on-surface);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+
+    footer {
+      padding: 2px 4px 0;
+      color: var(--md-on-surface-variant);
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.4;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    /* ── Offline carrier profile picker ──────────────────────── */
+
+    [hidden] { display: none !important; }
+
+    html.picker-open,
+    html.picker-open body { overflow: hidden; }
+
+    .profile-trigger {
+      width: 100%;
+      min-height: 48px;
+      margin-top: 12px;
+      padding: 0 10px 0 14px;
+      border: none;
+      border-radius: var(--shape-sm);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background-color: var(--md-surface-container-high);
+      color: var(--md-on-surface);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0;
+      text-align: left;
+      cursor: pointer;
+      transition: transform .34s var(--motion-spring), border-radius .34s var(--motion-spring), background-color .2s var(--motion-standard), opacity .2s var(--motion-standard);
+    }
+
+    .profile-trigger svg { flex: none; }
+    .profile-trigger .trigger-icon { width: 20px; height: 20px; color: var(--md-primary); }
+    .profile-trigger .trigger-chevron { width: 18px; height: 18px; color: var(--md-on-surface-variant); margin-left: auto; }
+
+    .trigger-label {
+      flex: 1 1 auto;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .profile-trigger:active:not(:disabled) {
+      transform: scale(.975);
+      border-radius: 20px;
+    }
+
+    .profile-trigger:disabled {
+      opacity: .45;
+      cursor: default;
+    }
+
+    /* Plain fixed overlay instead of a native dialog: top-layer/backdrop promotion
+       in WebView caused a first-frame jump and interfered with the transparent
+       system bars. Visibility + transforms give reliable open/close animation. */
+    .picker {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      overflow: hidden;
+      color: var(--md-on-surface);
+      visibility: hidden;
+      pointer-events: none;
+      transition: visibility 0s linear .32s;
+    }
+
+    .picker.is-open {
+      visibility: visible;
+      pointer-events: auto;
+      transition: visibility 0s linear 0s;
+    }
+
+    .picker-scrim {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, .42);
+      opacity: 0;
+      transition: opacity .24s var(--motion-standard);
+    }
+
+    .picker.is-open .picker-scrim { opacity: 1; }
+
+    .picker.is-dragging .picker-scrim {
+      transition: none;
+      opacity: calc(1 - var(--picker-drag, 0) * .7);
+    }
+
+    .picker-sheet {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 86%;
+      max-height: 86%;
+      padding-bottom: var(--window-inset-bottom, env(safe-area-inset-bottom, 0px));
+      border-radius: 28px 28px 0 0;
+      background: var(--md-surface-container-low);
+      color: var(--md-on-surface);
+      overflow: hidden;
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, .18);
+      transform: translate3d(0, 100%, 0);
+      transition: transform .42s var(--motion-standard);
+      touch-action: pan-y;
+    }
+
+    /* While the IME is up, keep off-screen rows out of layout/paint and drop
+       the large sheet shadow so the WebView resize stays cheap for the system
+       keyboard animation. Never active during the open animation. */
+    .picker.is-typing .picker-row {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 56px;
+    }
+
+    .picker.is-typing .country-row { contain-intrinsic-size: auto 52px; }
+
+    .picker.is-typing .picker-sheet {
+      box-shadow: none;
+    }
+
+    .picker.is-open .picker-sheet { transform: translate3d(0, 0, 0); }
+
+    /* Close a bit faster than it opens; the overlay hides after this finishes. */
+    .picker:not(.is-open) .picker-sheet { transition-duration: .26s; }
+
+    /* While dragging, the sheet follows the finger 1:1 (inline transform). */
+    .picker.is-dragging .picker-sheet { transition: none; }
+
+    .picker-handle {
+      position: relative;
+      width: 40px;
+      height: 4px;
+      margin: 10px auto 0;
+      border-radius: var(--shape-full);
+      background: var(--md-outline-variant);
+      flex: none;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    /* Generous invisible hit area for the swipe-to-dismiss handle. */
+    .picker-handle::after {
+      content: "";
+      position: absolute;
+      left: -48px;
+      right: -48px;
+      top: -12px;
+      bottom: -12px;
+    }
+
+    .picker-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 4px 12px 6px 20px;
+      flex: none;
+      touch-action: none;
+    }
+
+    .picker-heading {
+      flex: 1 1 auto;
+      min-width: 0;
+      padding-top: 6px;
+    }
+
+    .picker-title {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.2;
+      font-weight: 600;
+      letter-spacing: -.015em;
+      color: var(--md-on-surface);
+      text-wrap: balance;
+    }
+
+    .picker-sub {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      line-height: 1.3;
+      font-weight: 500;
+      color: var(--md-on-surface-variant);
+    }
+
+    .picker-close {
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      border: none;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      flex: none;
+      background: var(--md-surface-container-high);
+      color: var(--md-on-surface-variant);
+      cursor: pointer;
+      transition: transform .3s var(--motion-spring), border-radius .3s var(--motion-spring), background-color .2s var(--motion-standard);
+    }
+
+    .picker-close svg { width: 22px; height: 22px; }
+
+    .picker-close:active {
+      transform: scale(.92);
+      border-radius: 50%;
+    }
+
+    .picker-search-wrap {
+      padding: 4px 16px 10px;
+      flex: none;
+    }
+
+    .picker-search {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .picker-search > svg {
+      position: absolute;
+      left: 14px;
+      width: 20px;
+      height: 20px;
+      color: var(--md-on-surface-variant);
+      pointer-events: none;
+    }
+
+    .picker-search input[type="search"] {
+      width: 100%;
+      min-width: 0;
+      min-height: 50px;
+      margin: 0;
+      padding: 12px 48px 12px 44px;
+      border: 2px solid transparent;
+      border-radius: var(--shape-full);
+      background-color: var(--md-surface-container-highest);
+      color: var(--md-on-surface);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: .005em;
+      -webkit-appearance: none;
+      appearance: none;
+      transition: background-color .2s var(--motion-standard), border-color .2s var(--motion-standard), box-shadow .2s var(--motion-standard);
+    }
+
+    .picker-search input[type="search"]::placeholder {
+      color: var(--md-on-surface-variant);
+      font-weight: 400;
+      opacity: 1;
+    }
+
+    .picker-search input[type="search"]::-webkit-search-cancel-button,
+    .picker-search input[type="search"]::-webkit-search-decoration {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .picker-search input[type="search"]:focus {
+      outline: 2px solid transparent;
+      outline-offset: 2px;
+      border-color: var(--md-primary);
+      background-color: var(--md-surface-container-lowest);
+      box-shadow: 0 0 0 3px var(--md-primary-container);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--md-primary) 22%, transparent);
+    }
+
+    .picker-clear {
+      position: absolute;
+      right: 2px;
+      top: 50%;
+      width: 46px;
+      height: 46px;
+      margin-top: -23px;
+      padding: 0;
+      border: none;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: transparent;
+      color: var(--md-on-surface-variant);
+      cursor: pointer;
+      transition: background-color .2s var(--motion-standard);
+    }
+
+    .picker-clear svg { width: 18px; height: 18px; }
+
+    .picker-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      padding: 0 12px 14px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: var(--md-outline-variant) transparent;
+    }
+
+    .picker-section-title {
+      margin: 14px 8px 4px;
+      font-size: 12.5px;
+      line-height: 1.3;
+      font-weight: 600;
+      letter-spacing: .01em;
+      color: var(--md-on-surface-variant);
+    }
+
+    .picker-chips {
+      display: flex;
+      gap: 8px;
+      margin: 0 -6px;
+      padding: 6px;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+    }
+
+    .picker-chips::-webkit-scrollbar { display: none; }
+
+    .picker-chip {
+      flex: none;
+      min-height: 44px;
+      padding: 0 14px 0 8px;
+      border: none;
+      border-radius: var(--shape-full);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--md-surface-container-high);
+      color: var(--md-on-surface);
+      font: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color .2s var(--motion-standard), transform .3s var(--motion-spring);
+    }
+
+    .picker-chip:active { transform: scale(.96); }
+
+    .picker-chip .picker-iso {
+      min-width: 28px;
+      padding: 2px 5px;
+      background: var(--md-surface-container-lowest);
+    }
+
+    .picker-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .picker-row {
+      width: 100%;
+      min-height: 56px;
+      padding: 8px 10px 8px 12px;
+      border: none;
+      border-radius: var(--shape-sm);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      color: var(--md-on-surface);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color .18s var(--motion-standard), transform .3s var(--motion-spring);
+    }
+
+    .picker-row:active {
+      background: var(--md-surface-container-highest);
+      transform: scale(.99);
+    }
+
+    .country-row { min-height: 52px; }
+
+    .picker-iso {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 32px;
+      padding: 3px 6px;
+      border: 1px solid var(--md-outline-variant);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--md-on-surface-variant);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .05em;
+      line-height: 1.3;
+      text-transform: uppercase;
+      flex: none;
+    }
+
+    .country-name {
+      flex: 1 1 auto;
+      min-width: 0;
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .country-meta {
+      flex: none;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.3;
+      color: var(--md-on-surface-variant);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .picker-chevron {
+      width: 18px;
+      height: 18px;
+      flex: none;
+      color: var(--md-on-surface-variant);
+    }
+
+    .carrier-main {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .carrier-alpha {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -.005em;
+      color: var(--md-on-surface);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .carrier-ops {
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.35;
+      color: var(--md-on-surface-variant);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .carrier-side {
+      flex: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .numeric-badge {
+      padding: 4px 8px;
+      border-radius: 9px;
+      background: var(--md-surface-container-high);
+      color: var(--md-on-surface);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.3;
+      letter-spacing: .01em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .picker-country-head {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      margin: 0 -12px 8px;
+      padding: 4px 16px 12px;
+      background: var(--md-surface-container-low);
+      border-bottom: 1px solid var(--md-outline-variant);
+      border-bottom-color: color-mix(in srgb, var(--md-outline-variant) 65%, transparent);
+    }
+
+    .picker-country-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .picker-back {
+      min-height: 44px;
+      padding: 0 14px 0 8px;
+      border: none;
+      border-radius: var(--shape-full);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--md-surface-container-high);
+      color: var(--md-on-surface);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color .2s var(--motion-standard), transform .3s var(--motion-spring);
+    }
+
+    .picker-back svg { width: 20px; height: 20px; flex: none; }
+    .picker-back:active { transform: scale(.96); }
+
+    .picker-country-title {
+      margin: 10px 0 0;
+      font-size: 19px;
+      line-height: 1.2;
+      font-weight: 600;
+      letter-spacing: -.015em;
+      color: var(--md-on-surface);
+      overflow-wrap: anywhere;
+    }
+
+    .picker-country-meta {
+      margin: 2px 0 0;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--md-on-surface-variant);
+    }
+
+    .picker-foot {
+      flex: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 16px 12px;
+      border-top: 1px solid var(--md-outline-variant);
+      border-top-color: color-mix(in srgb, var(--md-outline-variant) 65%, transparent);
+      background: var(--md-surface-container-low);
+    }
+
+    .picker-foot-btn {
+      flex: 1 1 150px;
+      min-height: 48px;
+      padding: 0 12px;
+      border: none;
+      border-radius: var(--shape-full);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color .2s var(--motion-standard), transform .3s var(--motion-spring);
+    }
+
+    .picker-foot-btn:active { transform: scale(.97); }
+
+    .picker-foot-btn.tonal {
+      background: var(--md-secondary-container);
+      color: var(--md-on-secondary-container);
+    }
+
+    .picker-foot-btn.ghost {
+      background: transparent;
+      color: var(--md-primary);
+    }
+
+    .picker-empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 16px 20px;
+      text-align: center;
+    }
+
+    .picker-empty-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--md-surface-container-high);
+      color: var(--md-on-surface-variant);
+    }
+
+    .picker-empty-icon svg { width: 24px; height: 24px; }
+
+    .picker-empty-title {
+      margin-top: 12px;
+      font-size: 16px;
+      line-height: 1.3;
+      font-weight: 600;
+      color: var(--md-on-surface);
+    }
+
+    .picker-empty-text {
+      margin: 4px 0 0;
+      max-width: 34ch;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--md-on-surface-variant);
+      text-wrap: pretty;
+    }
+
+    .picker-empty .picker-foot-btn {
+      flex: none;
+      margin-top: 14px;
+      padding: 0 20px;
+    }
+
+    /* Country view transition: forward slides in from the right, back from
+       the left. Applied to the view's top-level blocks, not every row. */
+    .picker-sheet.view-forward .picker-body > *,
+    .picker-sheet.view-forward .picker-foot {
+      animation: picker-view-forward .28s var(--motion-standard) both;
+    }
+
+    .picker-sheet.view-back .picker-body > *,
+    .picker-sheet.view-back .picker-foot {
+      animation: picker-view-back .28s var(--motion-standard) both;
+    }
+
+    @keyframes picker-view-forward {
+      from { opacity: 0; transform: translateX(18px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    @keyframes picker-view-back {
+      from { opacity: 0; transform: translateX(-18px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .profile-trigger:focus-visible,
+    .picker button:focus-visible {
+      outline: 3px solid var(--md-primary);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .picker-scrim { background: rgba(0, 0, 0, .64); }
+    }
+
+    @media (hover: hover) {
+      .profile-trigger:hover:not(:disabled) {
+        background-color: color-mix(in srgb, var(--md-surface-container-high) 84%, var(--md-on-surface));
+      }
+      .picker-close:hover {
+        background-color: color-mix(in srgb, var(--md-surface-container-high) 86%, var(--md-on-surface-variant));
+      }
+      .picker-chip:hover,
+      .picker-row:hover,
+      .picker-back:hover,
+      .picker-clear:hover {
+        background-color: var(--md-surface-container-high);
+      }
+      .picker-foot-btn.tonal:hover {
+        background-color: color-mix(in srgb, var(--md-secondary-container) 86%, var(--md-on-secondary-container));
+      }
+      .picker-foot-btn.ghost:hover {
+        background-color: color-mix(in srgb, var(--md-primary) 10%, transparent);
+      }
+    }
+
+    @media (min-width: 640px) {
+      .picker {
+        justify-content: center;
+        padding: 24px;
+      }
+      .picker-sheet {
+        width: min(520px, 100%);
+        height: min(680px, 86%);
+        max-height: 86%;
+        padding-bottom: 0;
+        border-radius: 28px;
+        box-shadow: 0 18px 48px rgba(0, 0, 0, .28);
+        opacity: 0;
+        transform: translateY(16px) scale(.96);
+        transition: transform .34s var(--motion-spring), opacity .2s var(--motion-standard);
+        cursor: default;
+      }
+      .picker.is-open .picker-sheet {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      .picker:not(.is-open) .picker-sheet { transition-duration: .22s; }
+      .picker-handle { cursor: default; }
+      .picker-chips {
+        flex-wrap: wrap;
+        overflow-x: visible;
+      }
+    }
+
+    /* ── Responsive ──────────────────────────────────────────── */
+
+    @media (min-width: 640px) {
+      .hero-card { padding: 26px 24px 24px; }
+      .slot-values code { font-size: 34px; }
+      .sim-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .panel { padding: 18px 18px 20px; }
+      .actions { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 480px; }
+    }
+
+    @media (max-width: 380px) {
+      main {
+        padding-left: calc(14px + var(--window-inset-left, env(safe-area-inset-left, 0px)));
+        padding-right: calc(14px + var(--window-inset-right, env(safe-area-inset-right, 0px)));
+        gap: 16px;
+      }
+      h1 { font-size: 24px; }
+      .hero-card { padding: 18px 16px 16px; border-radius: 34px; }
+      .hero-card.paused { border-radius: 26px; }
+      .hero-card { gap: 14px; }
+      .slot-card { padding: 12px 11px 13px; border-radius: 20px; }
+      .hero-card.paused .slot-card { border-radius: 16px; }
+      .slot-top { gap: 4px; }
+      .slot-values { gap: 6px; }
+      .iso-chip { padding: 2px 6px; font-size: 12px; }
+      .chip.real { padding: 3px 7px; font-size: 11px; }
+      .section-title { font-size: 21px; }
+      .panel { padding: 14px 14px 16px; }
+      .field-row { grid-template-columns: minmax(0, 1fr) 84px; gap: 8px; }
+      input[type="text"] { padding: 12px 12px; }
+      .props { padding: 2px 13px; }
+      .prop-row { gap: 10px; padding: 11px 0; }
+      .button { padding: 0 12px; gap: 6px; font-size: 13.5px; }
+      .button svg { width: 18px; height: 18px; }
+    }
+
+    @media (max-width: 344px) {
+      .version-chip { display: none; }
+      .actions { grid-template-columns: minmax(0, 1fr); }
+      .prop-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+      }
+      .prop-row span { max-width: 100%; }
+      .prop-row code { flex: 0 0 auto; text-align: left; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+      /* Keep busy indicators static instead of morphing at .01ms. */
+      .button.is-loading > svg,
+      .icon-button.is-loading svg {
+        animation: none !important;
+        border-radius: 30%;
+      }
+      /* Sheet, scrim and controls appear instantly without motion. */
+      .picker,
+      .picker-scrim,
+      .picker-sheet,
+      .picker-sheet * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<main id="main">
+  <header class="topbar">
+    <div class="identity">
+      <div>
+        <h1 translate="no">CarrierSpoof</h1>
+        <p class="sub">Per-SIM carrier spoof</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="version-chip" id="versionBadge">v1.0.0</span>
+      <button class="icon-button" id="refreshBtn" type="button" aria-label="Refresh status" title="Refresh">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 11a8 8 0 0 0-14.9-3"/>
+          <path d="M4 4v4h4"/>
+          <path d="M4 13a8 8 0 0 0 14.9 3"/>
+          <path d="M20 20v-4h-4"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero-card" id="heroCard" aria-labelledby="heroTitle">
+    <div class="hero-head">
+      <h2 id="heroTitle">Checking…</h2>
+      <p class="hero-sub" id="heroSub">Reading module configuration.</p>
+    </div>
+    <div class="slots" id="slotCards" aria-live="polite"></div>
+  </section>
+
+  <section class="section" aria-labelledby="settingsTitle">
+    <div class="section-head">
+      <h2 class="section-title" id="settingsTitle">Settings</h2>
+      <label class="switch">
+        <input type="checkbox" id="enabled" name="enabled" checked>
+        <span class="switch-track"><span class="switch-thumb"></span></span>
+        <span class="switch-label">Enabled</span>
+      </label>
+    </div>
+
+    <div class="sim-grid">
+      <div class="panel sim-card">
+        <div class="sim-head">
+          <span class="sim-title">SIM 1</span>
+        </div>
+        <div class="field-row">
+          <label class="field" for="s0num">
+            <span class="field-label">Operator numeric <span class="field-hint">MCC+MNC</span></span>
+            <input type="text" id="s0num" name="sim1_numeric" inputmode="numeric" maxlength="6" placeholder="310030" autocomplete="off" autocapitalize="none" spellcheck="false">
+          </label>
+          <label class="field field-iso" for="s0iso">
+            <span class="field-label">ISO country</span>
+            <input type="text" id="s0iso" name="sim1_country" maxlength="2" placeholder="us" autocomplete="off" autocapitalize="none" spellcheck="false" translate="no">
+          </label>
+        </div>
+        <button class="profile-trigger" id="pick0Btn" type="button" aria-haspopup="dialog" aria-controls="carrierPicker" hidden>
+          <svg class="trigger-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5"/>
+            <path d="M15.8 15.8l4.7 4.7"/>
+          </svg>
+          <span class="trigger-label">Choose carrier</span>
+          <svg class="trigger-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 6l6 6-6 6"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="panel sim-card">
+        <div class="sim-head">
+          <span class="sim-title">SIM 2</span>
+        </div>
+        <label class="check same-row">
+          <input type="checkbox" id="same" name="same_as_sim1" checked>
+          <span class="checkbox-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12.5l4.3 4.3L19 7"/>
+            </svg>
+          </span>
+          <span>Same as SIM 1</span>
+        </label>
+        <div class="field-row">
+          <label class="field" for="s1num">
+            <span class="field-label">Operator numeric <span class="field-hint">MCC+MNC</span></span>
+            <input type="text" id="s1num" name="sim2_numeric" inputmode="numeric" maxlength="6" placeholder="310030" autocomplete="off" autocapitalize="none" spellcheck="false">
+          </label>
+          <label class="field field-iso" for="s1iso">
+            <span class="field-label">ISO country</span>
+            <input type="text" id="s1iso" name="sim2_country" maxlength="2" placeholder="us" autocomplete="off" autocapitalize="none" spellcheck="false" translate="no">
+          </label>
+        </div>
+        <button class="profile-trigger" id="pick1Btn" type="button" aria-haspopup="dialog" aria-controls="carrierPicker" hidden>
+          <svg class="trigger-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5"/>
+            <path d="M15.8 15.8l4.7 4.7"/>
+          </svg>
+          <span class="trigger-label">Choose carrier</span>
+          <svg class="trigger-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 6l6 6-6 6"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="panel option-card">
+      <div class="name-head">
+        <div class="option-copy">
+          <div class="option-title">Spoof carrier name</div>
+          <div class="option-sub">Also use the operator names below for SubscriptionInfo carrier and display name. Off keeps the real names.</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="spoofCarrierName" name="spoof_carrier_name">
+          <span class="switch-track"><span class="switch-thumb"></span></span>
+          <span class="visually-hidden">Spoof carrier name</span>
+        </label>
+      </div>
+      <div class="operator-field is-disabled" id="operatorField">
+        <div class="option-sub" id="operatorHelp">Operator name for each SIM (default T-Mobile), used for SIM and network operator alpha, ServiceState and CellIdentity.</div>
+        <label class="field" for="s0alpha">
+          <span class="field-label">SIM 1 operator name</span>
+          <input type="text" id="s0alpha" name="sim1_operator_name" maxlength="32" placeholder="T-Mobile" autocomplete="off" autocapitalize="words" spellcheck="false" disabled aria-describedby="operatorHelp">
+        </label>
+        <label class="field" for="s1alpha">
+          <span class="field-label">SIM 2 operator name</span>
+          <input type="text" id="s1alpha" name="sim2_operator_name" maxlength="32" placeholder="T-Mobile" autocomplete="off" autocapitalize="words" spellcheck="false" disabled aria-describedby="operatorHelp">
+        </label>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="button primary" id="saveBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12.5l4.3 4.3L19 7"/>
+        </svg>
+        <span class="button-label">
+          <span class="label-idle">Save &amp; apply</span>
+          <span class="label-busy" aria-hidden="true">Saving…</span>
+        </span>
+      </button>
+      <button class="button tonal" id="applyBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 11a8 8 0 0 0-14.9-3"/>
+          <path d="M4 4v4h4"/>
+          <path d="M4 13a8 8 0 0 0 14.9 3"/>
+          <path d="M20 20v-4h-4"/>
+        </svg>
+        <span class="button-label">
+          <span class="label-idle">Re-apply saved</span>
+          <span class="label-busy" aria-hidden="true">Re-applying…</span>
+        </span>
+      </button>
+    </div>
+    <div class="message" id="message" role="status" aria-live="polite"></div>
+  </section>
+
+  <section class="section" aria-labelledby="propsTitle">
+    <div class="section-head">
+      <h2 class="section-title" id="propsTitle">System properties</h2>
+    </div>
+    <div class="props" id="propTable"></div>
+  </section>
+
+  <footer>
+    <span>CarrierSpoof <span id="footerVersion">v1.0.0</span> · by Eraminel01</span>
+  </footer>
+</main>
+
+<div id="carrierPicker" class="picker" aria-hidden="true" inert>
+  <div class="picker-scrim" id="pickerScrim" aria-hidden="true"></div>
+  <div class="picker-sheet" id="pickerSheet" role="dialog" aria-modal="true" aria-labelledby="pickerTitle" tabindex="-1">
+    <div class="picker-handle" aria-hidden="true"></div>
+    <div class="picker-head">
+      <div class="picker-heading">
+        <h2 class="picker-title" id="pickerTitle">Choose carrier</h2>
+        <p class="picker-sub" id="pickerSub">SIM 1</p>
+      </div>
+      <button class="picker-close" id="pickerClose" type="button" aria-label="Close carrier picker" title="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 6l12 12"/>
+          <path d="M18 6L6 18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="picker-search-wrap">
+      <label class="visually-hidden" for="pickerSearch">Search country, carrier or MCC/MNC</label>
+      <div class="picker-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5"/>
+          <path d="M15.8 15.8l4.7 4.7"/>
+        </svg>
+        <input type="search" id="pickerSearch" placeholder="Search country, carrier or MCC/MNC" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" aria-controls="pickerBody">
+        <button class="picker-clear" id="pickerSearchClear" type="button" aria-label="Clear search" title="Clear search" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 6l12 12"/>
+            <path d="M18 6L6 18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="picker-body" id="pickerBody" tabindex="-1"></div>
+    <div class="picker-foot" id="pickerFoot" hidden>
+      <button class="picker-foot-btn tonal" id="pickerMcc" type="button">Use MCC only</button>
+      <button class="picker-foot-btn ghost" id="pickerManual" type="button">Enter manually</button>
+    </div>
+  </div>
+  <div class="visually-hidden" id="pickerLive" role="status" aria-live="polite"></div>
+</div>
+
+<script src="profiles.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  const WEBUI = '/data/adb/modules/carrier_spoof/webui.sh';
+
+  const el = {
+    slotCards: document.getElementById('slotCards'),
+    propTable: document.getElementById('propTable'),
+    heroCard: document.getElementById('heroCard'),
+    heroTitle: document.getElementById('heroTitle'),
+    heroSub: document.getElementById('heroSub'),
+    enabled: document.getElementById('enabled'),
+    spoofCarrierName: document.getElementById('spoofCarrierName'),
+    operatorField: document.getElementById('operatorField'),
+    s0num: document.getElementById('s0num'),
+    s0iso: document.getElementById('s0iso'),
+    same: document.getElementById('same'),
+    s1num: document.getElementById('s1num'),
+    s1iso: document.getElementById('s1iso'),
+    s0alpha: document.getElementById('s0alpha'),
+    s1alpha: document.getElementById('s1alpha'),
+    saveBtn: document.getElementById('saveBtn'),
+    applyBtn: document.getElementById('applyBtn'),
+    refreshBtn: document.getElementById('refreshBtn'),
+    message: document.getElementById('message'),
+    versionBadge: document.getElementById('versionBadge'),
+    footerVersion: document.getElementById('footerVersion')
+  };
+
+  const pickerEl = {
+    root: document.getElementById('carrierPicker'),
+    scrim: document.getElementById('pickerScrim'),
+    sheet: document.getElementById('pickerSheet'),
+    sub: document.getElementById('pickerSub'),
+    close: document.getElementById('pickerClose'),
+    search: document.getElementById('pickerSearch'),
+    clear: document.getElementById('pickerSearchClear'),
+    body: document.getElementById('pickerBody'),
+    foot: document.getElementById('pickerFoot'),
+    mcc: document.getElementById('pickerMcc'),
+    manual: document.getElementById('pickerManual'),
+    live: document.getElementById('pickerLive'),
+    pick0: document.getElementById('pick0Btn'),
+    pick1: document.getElementById('pick1Btn')
+  };
+
+  let cbCounter = 0;
+  let lastStatus = {};
+  let isBusy = false;
+
+  function shellQuote(value) {
+    return "'" + String(value).replace(/'/g, "'\\''") + "'";
+  }
+
+  function escapeHtml(value) {
+    return String(value == null ? '' : value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function normalizeExecResult(result) {
+    if (result == null) return { errno: 0, stdout: '', stderr: '' };
+    if (typeof result === 'string') {
+      try {
+        const parsed = JSON.parse(result);
+        if (parsed && typeof parsed === 'object') {
+          return {
+            errno: Number(parsed.errno != null ? parsed.errno : (parsed.code != null ? parsed.code : 0)),
+            stdout: String(parsed.stdout != null ? parsed.stdout : (parsed.out != null ? parsed.out : '')),
+            stderr: String(parsed.stderr != null ? parsed.stderr : (parsed.err != null ? parsed.err : ''))
+          };
+        }
+      } catch (_) {}
+      return { errno: 0, stdout: result, stderr: '' };
+    }
+    if (typeof result === 'object') {
+      return {
+        errno: Number(result.errno != null ? result.errno : (result.code != null ? result.code : 0)),
+        stdout: String(result.stdout != null ? result.stdout : (result.out != null ? result.out : '')),
+        stderr: String(result.stderr != null ? result.stderr : (result.err != null ? result.err : ''))
+      };
+    }
+    return { errno: 0, stdout: String(result), stderr: '' };
+  }
+
+  function nextPaint() {
+    return new Promise(function (resolve) {
+      if (typeof requestAnimationFrame === 'function') {
+        requestAnimationFrame(function () { setTimeout(resolve, 0); });
+      } else {
+        setTimeout(resolve, 0);
+      }
+    });
+  }
+
+  // KernelSU's WebViewInterface.spawn() runs asynchronously and reports back by
+  // emitting events on window[cbName]: stdout/stderr "data" chunks plus "exit"
+  // or "error". bridge.exec() blocks the WebView JS thread on-device, so it is
+  // only used as the fallback for other hosts.
+  function ksuExec(command) {
+    return new Promise(function (resolve, reject) {
+      const bridge = window.ksu || window.kernelsu || window.KSU || window.apatch;
+      if (!bridge || (typeof bridge.spawn !== 'function' && typeof bridge.exec !== 'function')) {
+        reject(new Error('WebUI root bridge is unavailable. Open this module from KernelSU Manager.'));
+        return;
+      }
+
+      const cbName = 'carrierspoof_cb_' + Date.now() + '_' + (cbCounter++);
+      let settled = false;
+      let timer = null;
+
+      function cleanup() {
+        if (timer) clearTimeout(timer);
+        try { delete window[cbName]; } catch (_) { window[cbName] = undefined; }
+      }
+
+      function finish(value) {
+        if (settled) return;
+        settled = true;
+        cleanup();
+        resolve(normalizeExecResult(value));
+      }
+
+      function fail(err) {
+        if (settled) return;
+        settled = true;
+        cleanup();
+        reject(err);
+      }
+
+      timer = setTimeout(function () {
+        if (settled) return;
+        settled = true;
+        cleanup();
+        resolve({ errno: -1, stdout: '', stderr: 'Command timed out' });
+      }, 20000);
+
+      if (typeof bridge.spawn === 'function') {
+        // KernelSU/libsu emits one stdout/stderr line per event (without the
+        // trailing newline), while sync exec() joins lines with "\n". Collect
+        // lines and join them the same way so parseKV() sees the same output.
+        const stdoutLines = [];
+        const stderrLines = [];
+        function chunkOf(event, data) {
+          if (data !== undefined && data !== null) return String(data);
+          if (event !== undefined && event !== null && event !== 'data') return String(event);
+          return '';
+        }
+        function stream(target) {
+          return {
+            emit: function (event, data) {
+              const chunk = chunkOf(event, data);
+              if (target === 'stdout') stdoutLines.push(chunk);
+              else stderrLines.push(chunk);
+            }
+          };
+        }
+        window[cbName] = {
+          stdout: stream('stdout'),
+          stderr: stream('stderr'),
+          emit: function (event, data) {
+            if (event === 'exit') {
+              const code = Number(data);
+              finish({
+                errno: Number.isFinite(code) ? code : 1,
+                stdout: stdoutLines.join('\n'),
+                stderr: stderrLines.join('\n')
+              });
+            } else if (event === 'error') {
+              const errText = stderrLines.join('\n') || String(data == null ? 'Command failed' : data);
+              finish({ errno: 1, stdout: stdoutLines.join('\n'), stderr: errText });
+            }
+          }
+        };
+        try {
+          // spawn() concatenates command + args raw, so wrap the original
+          // command in sh -c to preserve its quoting.
+          bridge.spawn('sh -c ' + shellQuote(command), '[]', '{}', cbName);
+        } catch (err) {
+          fail(err);
+        }
+        return;
+      }
+
+      // Fallback: synchronous exec. Yield a paint first so the busy state and
+      // spinner are on screen before the JS thread blocks.
+      window[cbName] = function (errno, out, err) {
+        finish({ errno: errno, stdout: out, stderr: err });
+      };
+
+      nextPaint().then(function () {
+        if (settled) return;
+        try {
+          const ret = bridge.exec(command, JSON.stringify({}), cbName);
+          if (ret && typeof ret.then === 'function') {
+            ret.then(finish, fail);
+          } else if (ret !== undefined && ret !== null) {
+            finish(ret);
+          }
+        } catch (err) {
+          fail(err);
+        }
+      });
+    });
+  }
+
+  async function execCommand(command) {
+    const res = await ksuExec(command);
+    if (res.errno !== 0) {
+      const text = (res.stderr || res.stdout || '').trim();
+      throw new Error(text.replace(/^ERR=/, '') || ('Command failed with code ' + res.errno));
+    }
+    return res.stdout;
+  }
+
+  function parseKV(text) {
+    const data = {};
+    String(text || '').split(/\r?\n/).forEach(function (line) {
+      const index = line.indexOf('=');
+      if (index > 0) data[line.slice(0, index)] = line.slice(index + 1);
+    });
+    return data;
+  }
+
+  function splitList(value) {
+    const text = String(value == null ? '' : value);
+    if (text === '') return [''];
+    return text.split(',');
+  }
+
+  function stateLabel(raw) {
+    switch (String(raw || '').toUpperCase()) {
+      case 'LOADED': return 'Loaded';
+      case 'READY': return 'Ready';
+      case 'NOT_READY': return 'Not ready';
+      case 'ABSENT': return 'No SIM';
+      case 'PIN_REQUIRED': return 'PIN required';
+      case 'PUK_REQUIRED': return 'PUK required';
+      case 'NETWORK_LOCKED': return 'Network locked';
+      case 'CARD_IO_ERROR': return 'Card I/O error';
+      case '': return 'Unknown';
+      default: return raw;
+    }
+  }
+
+  function setMessage(text, type) {
+    if (!text) {
+      el.message.className = 'message';
+      el.message.textContent = '';
+      return;
+    }
+    el.message.className = 'message show ' + (type === 'warn' ? 'warn' : 'ok');
+    el.message.textContent = text;
+  }
+
+  function setButtonLoading(btn, loading) {
+    if (!btn) return;
+    btn.classList.toggle('is-loading', loading);
+    if (loading) btn.setAttribute('aria-busy', 'true');
+    else btn.removeAttribute('aria-busy');
+  }
+
+  function setBusy(busy, action) {
+    isBusy = busy;
+    [el.saveBtn, el.applyBtn, el.refreshBtn].forEach(function (btn) { btn.disabled = busy; });
+    setButtonLoading(el.saveBtn, busy && action === 'save');
+    setButtonLoading(el.applyBtn, busy && action === 'apply');
+    const refreshLoading = busy && action === 'refresh';
+    el.refreshBtn.classList.toggle('is-loading', refreshLoading);
+    if (refreshLoading) el.refreshBtn.setAttribute('aria-busy', 'true');
+    else el.refreshBtn.removeAttribute('aria-busy');
+  }
+
+  function updateSim2Disabled() {
+    const same = el.same.checked;
+    el.s1num.disabled = same;
+    el.s1iso.disabled = same;
+    el.s1alpha.disabled = same || !el.spoofCarrierName.checked;
+    if (pickerEl.pick1) {
+      pickerEl.pick1.disabled = same;
+      pickerEl.pick1.title = same
+        ? 'Uncheck "Same as SIM 1" to choose a separate carrier for SIM 2'
+        : 'Choose a carrier for SIM 2 from the offline list';
+    }
+    if (pickerEl.pick0) {
+      pickerEl.pick0.title = 'Choose a carrier for SIM 1 from the offline list';
+    }
+  }
+
+  function updateOperatorField() {
+    const enabled = el.spoofCarrierName.checked;
+    const same = el.same.checked;
+    if (el.operatorField) {
+      el.operatorField.classList.toggle('is-disabled', !enabled);
+    }
+    el.s0alpha.disabled = !enabled;
+    el.s1alpha.disabled = !enabled || same;
+  }
+
+  function validAlphaValue(value) {
+    return !!value && value.length <= 32 && /^[A-Za-z0-9 ._+&()\/-]+$/.test(value) && value.charAt(0) !== '-';
+  }
+
+  function currentConfigFromForm() {
+    const same = el.same.checked;
+    return {
+      enabled: el.enabled.checked,
+      carrierName: el.spoofCarrierName.checked,
+      s0num: el.s0num.value.trim(),
+      s0iso: el.s0iso.value.trim().toLowerCase(),
+      same: same,
+      s1num: (same ? el.s0num.value.trim() : el.s1num.value.trim()),
+      s1iso: (same ? el.s0iso.value.trim().toLowerCase() : el.s1iso.value.trim().toLowerCase()),
+      s0alpha: el.s0alpha.value.trim(),
+      s1alpha: (same ? el.s0alpha.value.trim() : el.s1alpha.value.trim())
+    };
+  }
+
+  function validateForm() {
+    const cfg = currentConfigFromForm();
+    if (!validAlphaValue(cfg.s0alpha)) {
+      throw new Error('SIM 1 operator name must be 1–32 chars using letters, digits, space and . _ + & ( ) / - and cannot start with a hyphen');
+    }
+    if (!validAlphaValue(cfg.s1alpha)) {
+      throw new Error('SIM 2 operator name must be 1–32 chars using letters, digits, space and . _ + & ( ) / - and cannot start with a hyphen');
+    }
+    if (!/^[0-9]{5,6}$/.test(cfg.s0num)) throw new Error('SIM 1 operator numeric must be 5 or 6 digits (e.g. 310030).');
+    if (!/^[a-z]{2}$/.test(cfg.s0iso)) throw new Error('SIM 1 country must be a 2-letter ISO code (e.g. us).');
+    if (!/^[0-9]{5,6}$/.test(cfg.s1num)) throw new Error('SIM 2 operator numeric must be 5 or 6 digits (e.g. 310030).');
+    if (!/^[a-z]{2}$/.test(cfg.s1iso)) throw new Error('SIM 2 country must be a 2-letter ISO code (e.g. us).');
+    return cfg;
+  }
+
+  function fillForm(data) {
+    if (data.ENABLED !== undefined) el.enabled.checked = data.ENABLED !== '0';
+    if (data.SLOT0_NUMERIC !== undefined) el.s0num.value = data.SLOT0_NUMERIC;
+    if (data.SLOT0_COUNTRY !== undefined) el.s0iso.value = data.SLOT0_COUNTRY;
+    if (data.SAME_AS_SLOT0 !== undefined) el.same.checked = data.SAME_AS_SLOT0 !== '0';
+    if (data.SLOT0_ALPHA !== undefined) el.s0alpha.value = data.SLOT0_ALPHA;
+    if (data.SLOT1_ALPHA !== undefined) el.s1alpha.value = data.SLOT1_ALPHA;
+    if (data.SPOOF_CARRIER_NAME !== undefined) el.spoofCarrierName.checked = data.SPOOF_CARRIER_NAME === '1';
+    if (data.SLOT1_NUMERIC !== undefined) el.s1num.value = data.SLOT1_NUMERIC;
+    if (data.SLOT1_COUNTRY !== undefined) el.s1iso.value = data.SLOT1_COUNTRY;
+    updateOperatorField();
+    updateSim2Disabled();
+  }
+
+  function renderHero(data) {
+    const enabled = data.ENABLED !== '0';
+    el.heroCard.classList.toggle('paused', !enabled);
+    if (enabled) {
+      el.heroTitle.textContent = 'Carrier spoof active';
+      el.heroSub.textContent = 'Per-SIM values are kept in sync by the module watchdog.' +
+        (data.REBOOT_REQUIRED === '1' ? ' Reboot to finish applying saved changes.' : '');
+      return;
+    }
+    el.heroTitle.textContent = 'Spoofing paused';
+    if (data.PROPS_RESTORED === '1') {
+      el.heroSub.textContent = 'Spoofing is paused and real values have been restored. Turn on Enabled and save to resume.';
+    } else if (data.REBOOT_REQUIRED === '1') {
+      el.heroSub.textContent = 'Spoofing is paused. Reboot to fully restore the real values, then turn on Enabled and save to resume.';
+    } else {
+      el.heroSub.textContent = 'Spoofing is paused. If values remain applied, reboot to fully restore them. Turn on Enabled and save to resume.';
+    }
+  }
+
+  function renderSlotCards(data) {
+    const enabled = data.ENABLED !== '0';
+    const numeric = splitList(data.PROP_SIM_NUMERIC);
+    const iso = splitList(data.PROP_SIM_ISO);
+    const states = splitList(data.PROP_SIM_STATE);
+    const count = Math.max(numeric.length, iso.length, states.length, 1);
+
+    const same = data.SAME_AS_SLOT0 !== '0';
+    const s0num = String(data.SLOT0_NUMERIC != null ? data.SLOT0_NUMERIC : '').trim();
+    const s0iso = String(data.SLOT0_COUNTRY != null ? data.SLOT0_COUNTRY : '').trim().toLowerCase();
+    const rawS1num = same ? s0num : data.SLOT1_NUMERIC;
+    const rawS1iso = same ? s0iso : data.SLOT1_COUNTRY;
+    const s1num = String(rawS1num != null ? rawS1num : '').trim();
+    const s1iso = String(rawS1iso != null ? rawS1iso : '').trim().toLowerCase();
+
+    const cards = [];
+    for (let i = 0; i < count; i++) {
+      const num = numeric[i] !== undefined ? numeric[i] : '';
+      const isoVal = iso[i] !== undefined ? iso[i] : '';
+      const state = states[i] !== undefined ? states[i] : '';
+      const desiredNum = i === 0 ? s0num : s1num;
+      const desiredIso = i === 0 ? s0iso : s1iso;
+      const isEmpty = num === '' && isoVal === '';
+
+      let chipClass = 'empty';
+      let chipText = 'Empty';
+      if (!enabled) {
+        chipClass = 'empty';
+        chipText = isEmpty ? 'Empty' : 'Paused';
+      } else if (isEmpty) {
+        chipClass = 'empty';
+        chipText = 'Empty';
+      } else if (desiredNum !== '' && desiredIso !== '' && num === desiredNum && isoVal.toLowerCase() === desiredIso) {
+        chipClass = 'ok';
+        chipText = 'Spoofed';
+      } else {
+        chipClass = 'real';
+        chipText = 'Not matched';
+      }
+
+      cards.push(
+        '<div class="slot-card">' +
+          '<div class="slot-top">' +
+            '<span class="slot-label">SIM ' + (i + 1) + '</span>' +
+            '<span class="chip ' + chipClass + '">' + escapeHtml(chipText) + '</span>' +
+          '</div>' +
+          '<div class="slot-values">' +
+            '<code>' + escapeHtml(num || '—') + '</code>' +
+            '<span class="iso-chip">' + escapeHtml(isoVal || '—') + '</span>' +
+          '</div>' +
+          '<div class="slot-state">State: ' + escapeHtml(stateLabel(state)) + '</div>' +
+        '</div>'
+      );
+    }
+    el.slotCards.innerHTML = cards.join('');
+  }
+
+  function renderPropTable(data) {
+    const rows = [
+      ['gsm.sim.operator.numeric', data.PROP_SIM_NUMERIC],
+      ['gsm.sim.operator.iso-country', data.PROP_SIM_ISO],
+      ['gsm.sim.operator.alpha', data.PROP_SIM_ALPHA],
+      ['gsm.sim.state', data.PROP_SIM_STATE],
+      ['gsm.operator.numeric', data.PROP_NET_NUMERIC],
+      ['gsm.operator.iso-country', data.PROP_NET_ISO],
+      ['gsm.operator.alpha', data.PROP_NET_ALPHA],
+      ['persist.radio.multisim.config', data.MULTISIM]
+    ];
+    el.propTable.innerHTML = rows.map(function (row) {
+      return '<div class="prop-row"><span translate="no">' + escapeHtml(row[0]) + '</span><code translate="no">' +
+        escapeHtml(row[1] == null || row[1] === '' ? '—' : row[1]) + '</code></div>';
+    }).join('');
+  }
+
+  function render(data) {
+    lastStatus = data;
+    if (data.MODULE_VERSION) {
+      el.versionBadge.textContent = data.MODULE_VERSION;
+      el.footerVersion.textContent = data.MODULE_VERSION;
+    }
+    renderHero(data);
+    renderSlotCards(data);
+    renderPropTable(data);
+  }
+
+  async function refresh(showMessage) {
+    if (isBusy) return;
+    try {
+      setBusy(true, 'refresh');
+      const out = await execCommand('sh ' + shellQuote(WEBUI) + ' read');
+      const data = parseKV(out);
+      fillForm(data);
+      render(data);
+      if (data.WARN) setMessage(data.WARN, 'warn');
+      else if (showMessage) setMessage('Refreshed.', 'ok');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function save() {
+    if (isBusy) return;
+    try {
+      setBusy(true, 'save');
+      setMessage('');
+      const cfg = validateForm();
+      const command = [
+        'sh', shellQuote(WEBUI), 'save',
+        shellQuote(cfg.enabled ? '1' : '0'),
+        shellQuote(cfg.s0num), shellQuote(cfg.s0iso),
+        shellQuote(cfg.same ? '1' : '0'),
+        shellQuote(cfg.s1num), shellQuote(cfg.s1iso),
+        shellQuote(cfg.carrierName ? '1' : '0'),
+        shellQuote(cfg.s0alpha), shellQuote(cfg.s1alpha)
+      ].join(' ');
+      const out = await execCommand(command);
+      const data = parseKV(out);
+      fillForm(data);
+      render(data);
+      if (data.WARN) setMessage(data.WARN, 'warn');
+      else setMessage('Saved and applied.', 'ok');
+    } catch (err) {
+      setMessage(err.message || String(err), 'warn');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function applyNow() {
+    if (isBusy) return;
+    try {
+      setBusy(true, 'apply');
+      setMessage('');
+      const out = await execCommand('sh ' + shellQuote(WEBUI) + ' apply');
+      const data = parseKV(out);
+      fillForm(data);
+      render(data);
+      if (data.WARN) setMessage(data.WARN, 'warn');
+      else setMessage('Re-applied saved configuration.', 'ok');
+    } catch (err) {
+      setMessage(err.message || String(err), 'warn');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  // ── Offline carrier profile picker ──────────────────────────
+
+  const POPULAR_ISOS = ['us', 'gb', 'ca', 'au', 'de', 'fr', 'es', 'it', 'ru', 'ua', 'pl', 'tr', 'in', 'cn', 'jp', 'kr', 'br', 'mx', 'id', 'sa', 'ae', 'ng', 'za'];
+  const COUNTRY_ALIASES = {
+    gb: ['uk', 'britain', 'great britain'],
+    us: ['usa', 'america'],
+    ae: ['uae']
+  };
+  const PICKER_MAX_COUNTRIES = 8;
+  const PICKER_MAX_NETWORKS = 60;
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+
+  const picker = {
+    ready: false,
+    open: false,
+    closing: false,
+    dragging: false,
+    target: 0,
+    trigger: null,
+    country: null,
+    searchTimer: null,
+    viewTimer: null,
+    resizeTimer: null,
+    layoutWidth: 0,
+    layoutHeight: 0,
+    index: null,
+    historyPushed: false,
+    closingFromPop: false
+  };
+
+  function prefersReducedMotion() {
+    return typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  function setBackgroundInert(on) {
+    const nodes = [document.getElementById('main'), document.querySelector('footer'), document.querySelector('.skip-link')];
+    nodes.forEach(function (node) {
+      if (!node) return;
+      if (on) node.setAttribute('inert', '');
+      else node.removeAttribute('inert');
+    });
+  }
+
+  function pickerFocusables() {
+    if (!pickerEl.sheet) return [];
+    const nodes = pickerEl.sheet.querySelectorAll('button:not([disabled]):not([hidden]), input:not([disabled]):not([hidden]), a[href], [tabindex]:not([tabindex="-1"])');
+    return Array.prototype.filter.call(nodes, function (node) {
+      return !node.hasAttribute('hidden') && node.getClientRects().length > 0;
+    });
+  }
+
+  // KernelSU resizes the WebView every frame while the IME animates (Compose
+  // IME padding). Locking the overlay to the pre-keyboard pixel size keeps the
+  // sheet and its list from re-laying out each frame; the keyboard simply
+  // covers the lower part. After the resize settles, extra bottom padding on
+  // the scroll area lets the last rows scroll above the keyboard.
+  function lockPickerSize() {
+    if (!pickerEl.root) return;
+    picker.layoutWidth = window.innerWidth;
+    picker.layoutHeight = window.innerHeight;
+    // Do not lock width to the rounded innerWidth: on fractional CSS
+    // viewports that leaves a strip uncovered on the right. inset: 0 already
+    // gives the exact viewport width; only height is locked against IME resize.
+    pickerEl.root.style.width = '';
+    pickerEl.root.style.height = Math.ceil(picker.layoutHeight) + 'px';
+  }
+
+  function unlockPickerSize() {
+    if (picker.resizeTimer) {
+      clearTimeout(picker.resizeTimer);
+      picker.resizeTimer = null;
+    }
+    picker.layoutWidth = 0;
+    picker.layoutHeight = 0;
+    if (pickerEl.root) {
+      pickerEl.root.style.width = '';
+      pickerEl.root.style.height = '';
+    }
+    if (pickerEl.body) pickerEl.body.style.paddingBottom = '';
+  }
+
+  function syncPickerKeyboardPadding() {
+    if (!picker.open || !pickerEl.body) return;
+    const rect = pickerEl.body.getBoundingClientRect();
+    const hidden = Math.max(0, rect.bottom - window.innerHeight);
+    pickerEl.body.style.paddingBottom = hidden > 0 ? Math.round(hidden + 14) + 'px' : '';
+  }
+
+  function onPickerViewportResize() {
+    if (!picker.open) return;
+    // Orientation/width change: re-lock to the new full viewport.
+    if (picker.layoutWidth && Math.abs(window.innerWidth - picker.layoutWidth) > 1) {
+      lockPickerSize();
+      if (pickerEl.body) pickerEl.body.style.paddingBottom = '';
+      return;
+    }
+    if (picker.resizeTimer) clearTimeout(picker.resizeTimer);
+    picker.resizeTimer = setTimeout(function () {
+      picker.resizeTimer = null;
+      syncPickerKeyboardPadding();
+    }, 120);
+  }
+
+  function normalizeText(value) {
+    let text = String(value == null ? '' : value).toLowerCase();
+    if (typeof text.normalize === 'function') {
+      text = text.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+    return text;
+  }
+
+  function getProfileData() {
+    const data = window.CARRIER_PROFILES;
+    if (!data || typeof data !== 'object') return null;
+    if (!Array.isArray(data.countries) || data.countries.length === 0) return null;
+    if (!data.networks || typeof data.networks !== 'object' || Array.isArray(data.networks)) return null;
+    return data;
+  }
+
+  // Builds a flat, search-ready index once at startup. Each country owns the
+  // networks listed under its MCCs, in the curated data order.
+  function buildProfileIndex(data) {
+    const index = { countries: [], byIso: {}, networks: [], total: 0 };
+    data.countries.forEach(function (raw) {
+      if (!Array.isArray(raw) || raw.length < 3) return;
+      const iso = String(raw[0] || '').toLowerCase();
+      if (!iso) return;
+      const name = String(raw[1] == null ? '' : raw[1]);
+      const mccText = String(raw[2] == null ? '' : raw[2]);
+      const mccs = mccText ? mccText.split(',').map(function (m) { return String(m).trim(); }).filter(Boolean) : [];
+      const aliases = COUNTRY_ALIASES[iso] || [];
+      const record = {
+        iso: iso,
+        name: name,
+        normName: normalizeText(name),
+        aliases: aliases,
+        mccs: mccs,
+        primaryMcc: mccs.length ? mccs[0] : '',
+        networks: [],
+        count: 0
+      };
+      const words = record.normName.split(/[^a-z0-9]+/).filter(Boolean);
+      mccs.forEach(function (mcc) {
+        const list = data.networks[mcc];
+        if (!Array.isArray(list)) return;
+        list.forEach(function (item) {
+          if (!Array.isArray(item) || item.length < 2) return;
+          const mnc = String(item[0] == null ? '' : item[0]);
+          const alpha = String(item[1] == null ? '' : item[1]);
+          const ops = String(item[2] == null ? '' : item[2]);
+          const niso = String(item[3] == null || item[3] === '' ? iso : item[3]).toLowerCase();
+          if (!mnc || !alpha) return;
+          const net = {
+            numeric: mcc + mnc,
+            mcc: mcc,
+            mnc: mnc,
+            alpha: alpha,
+            ops: ops,
+            iso: niso,
+            countryName: name,
+            countryIso: iso,
+            alphaNorm: normalizeText(alpha),
+            opsNorm: normalizeText(ops),
+            countryWords: words,
+            countryAliases: aliases
+          };
+          record.networks.push(net);
+          index.networks.push(net);
+          index.total++;
+        });
+      });
+      record.count = record.networks.length;
+      index.countries.push(record);
+      index.byIso[iso] = record;
+    });
+    return index;
+  }
+
+  function makeEl(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  function clearNode(node) {
+    while (node && node.firstChild) node.removeChild(node.firstChild);
+  }
+
+  function makeIcon(className, strokeWidth, shapes) {
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', strokeWidth);
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+    if (className) svg.setAttribute('class', className);
+    shapes.forEach(function (shape) {
+      const node = document.createElementNS(SVG_NS, shape[0]);
+      Object.keys(shape[1]).forEach(function (key) { node.setAttribute(key, shape[1][key]); });
+      svg.appendChild(node);
+    });
+    return svg;
+  }
+
+  function searchIcon(className, strokeWidth) {
+    return makeIcon(className, strokeWidth, [
+      ['circle', { cx: '11', cy: '11', r: '6.5' }],
+      ['path', { d: 'M15.8 15.8l4.7 4.7' }]
+    ]);
+  }
+
+  function antennaIcon(className) {
+    return makeIcon(className, '2', [
+      ['circle', { cx: '12', cy: '12', r: '2.4' }],
+      ['path', { d: 'M7.8 7.8a6 6 0 0 0 0 8.4' }],
+      ['path', { d: 'M16.2 7.8a6 6 0 0 1 0 8.4' }],
+      ['path', { d: 'M5 5a10 10 0 0 0 0 14' }],
+      ['path', { d: 'M19 5a10 10 0 0 1 0 14' }]
+    ]);
+  }
+
+  function chevronIcon() {
+    return makeIcon('picker-chevron', '2.2', [['path', { d: 'M9 6l6 6-6 6' }]]);
+  }
+
+  function isoTag(iso) {
+    const tag = makeEl('span', 'picker-iso', String(iso || '').toLowerCase());
+    tag.setAttribute('translate', 'no');
+    return tag;
+  }
+
+  function announce(text) {
+    if (pickerEl.live) pickerEl.live.textContent = text || '';
+  }
+
+  function buildEmptyState(title, text, iconNode, withManual) {
+    const wrap = makeEl('div', 'picker-empty');
+    const iconWrap = makeEl('div', 'picker-empty-icon');
+    iconWrap.appendChild(iconNode);
+    wrap.appendChild(iconWrap);
+    wrap.appendChild(makeEl('div', 'picker-empty-title', title));
+    wrap.appendChild(makeEl('p', 'picker-empty-text', text));
+    if (withManual) {
+      const btn = makeEl('button', 'picker-foot-btn ghost', 'Enter manually');
+      btn.type = 'button';
+      btn.addEventListener('click', closePicker);
+      wrap.appendChild(btn);
+    }
+    return wrap;
+  }
+
+  function buildCountryRow(c) {
+    const row = makeEl('button', 'picker-row country-row');
+    row.type = 'button';
+    row.setAttribute('data-iso', c.iso);
+    row.appendChild(isoTag(c.iso));
+    row.appendChild(makeEl('span', 'country-name', c.name));
+    const meta = c.count > 0
+      ? c.count + (c.count === 1 ? ' carrier' : ' carriers')
+      : (c.primaryMcc ? 'MCC ' + c.primaryMcc : 'No MCC');
+    row.appendChild(makeEl('span', 'country-meta', meta));
+    row.appendChild(chevronIcon());
+    row.addEventListener('click', function () { openCountry(c); });
+    return row;
+  }
+
+  function buildCarrierRow(net, subtitle, showBadge) {
+    const row = makeEl('button', 'picker-row carrier-row');
+    row.type = 'button';
+    row.setAttribute('data-numeric', net.numeric);
+    row.setAttribute('data-iso', net.iso);
+    row.setAttribute('data-alpha', net.alpha);
+    const main = makeEl('span', 'carrier-main');
+    main.appendChild(makeEl('span', 'carrier-alpha', net.alpha));
+    if (subtitle) main.appendChild(makeEl('span', 'carrier-ops', subtitle));
+    const side = makeEl('span', 'carrier-side');
+    if (showBadge) {
+      const badge = makeEl('span', 'numeric-badge', net.numeric);
+      badge.setAttribute('translate', 'no');
+      side.appendChild(badge);
+    }
+    side.appendChild(isoTag(net.iso));
+    row.appendChild(main);
+    row.appendChild(side);
+    row.addEventListener('click', function () { applyNetworkProfile(net); });
+    return row;
+  }
+
+  function renderHome() {
+    const index = picker.index;
+    const body = pickerEl.body;
+    clearNode(body);
+    const frag = document.createDocumentFragment();
+
+    frag.appendChild(makeEl('div', 'picker-section-title', 'Popular'));
+    const chips = makeEl('div', 'picker-chips');
+    chips.setAttribute('role', 'group');
+    chips.setAttribute('aria-label', 'Popular countries');
+    POPULAR_ISOS.forEach(function (iso) {
+      const c = index.byIso[iso];
+      if (!c) return;
+      const chip = makeEl('button', 'picker-chip');
+      chip.type = 'button';
+      chip.setAttribute('data-iso', iso);
+      chip.appendChild(isoTag(c.iso));
+      chip.appendChild(makeEl('span', '', c.name));
+      chip.addEventListener('click', function () { openCountry(c); });
+      chips.appendChild(chip);
+    });
+    frag.appendChild(chips);
+
+    frag.appendChild(makeEl('div', 'picker-section-title', 'All countries'));
+    const list = makeEl('div', 'picker-list');
+    index.countries.forEach(function (c) { list.appendChild(buildCountryRow(c)); });
+    frag.appendChild(list);
+
+    body.appendChild(frag);
+    body.scrollTop = 0;
+    pickerEl.foot.hidden = true;
+    announce(index.countries.length + ' countries');
+  }
+
+  function renderCountry(c) {
+    const body = pickerEl.body;
+    clearNode(body);
+
+    const head = makeEl('div', 'picker-country-head');
+    const top = makeEl('div', 'picker-country-top');
+    const back = makeEl('button', 'picker-back');
+    back.type = 'button';
+    back.id = 'pickerBack';
+    back.appendChild(makeIcon('', '2.2', [['path', { d: 'M19 12H5' }], ['path', { d: 'M11 6l-6 6 6 6' }]]));
+    back.appendChild(makeEl('span', '', 'All countries'));
+    back.addEventListener('click', goBackToHome);
+    top.appendChild(back);
+    top.appendChild(isoTag(c.iso));
+    head.appendChild(top);
+    head.appendChild(makeEl('div', 'picker-country-title', c.name));
+    const metaText = c.count > 0
+      ? c.count + (c.count === 1 ? ' carrier' : ' carriers') + (c.primaryMcc ? ' · MCC ' + c.primaryMcc : '')
+      : (c.mccs.length ? 'MCC ' + c.mccs.join(', ') : 'No MCC assigned');
+    head.appendChild(makeEl('div', 'picker-country-meta', metaText));
+    body.appendChild(head);
+
+    if (c.networks.length === 0) {
+      const hint = c.primaryMcc
+        ? 'No operational networks are listed for this country yet. You can still fill MCC ' + c.primaryMcc + ' and type the MNC digits yourself.'
+        : 'This country has no carrier profiles in the offline list yet.';
+      body.appendChild(buildEmptyState('No carriers listed', hint, antennaIcon(''), false));
+    } else {
+      const list = makeEl('div', 'picker-list');
+      c.networks.forEach(function (net) {
+        list.appendChild(buildCarrierRow(net, net.ops, true));
+      });
+      body.appendChild(list);
+    }
+
+    pickerEl.foot.hidden = false;
+    pickerEl.mcc.hidden = !c.primaryMcc;
+    pickerEl.mcc.textContent = c.primaryMcc ? 'Use MCC only (' + c.primaryMcc + ')' : 'Use MCC only';
+    body.scrollTop = 0;
+    announce(c.name + ', ' + (c.count === 1 ? '1 carrier' : c.count + ' carriers'));
+  }
+
+  function scoreCountry(c, q) {
+    if (!q) return -1;
+    if (c.iso === q) return 0;
+    if (c.aliases.indexOf(q) !== -1) return 0;
+    if (c.mccs.indexOf(q) !== -1) return 0;
+    if (c.normName.indexOf(q) === 0) return 1;
+    if (c.aliases.some(function (a) { return a.indexOf(q) === 0; })) return 1;
+    if (c.normName.indexOf(q) !== -1) return 2;
+    if (/^[0-9]+$/.test(q)) {
+      // A full numeric query (e.g. 26201) belongs to the country whose MCC starts it.
+      if (c.mccs.some(function (m) { return q.indexOf(m) === 0; })) return 1;
+      if (c.mccs.some(function (m) { return m.indexOf(q) !== -1; })) return 2;
+    }
+    return -1;
+  }
+
+  function scoreNetwork(net, tokens, q, qDigits) {
+    for (let i = 0; i < tokens.length; i++) {
+      const token = tokens[i];
+      if (/^[0-9]+$/.test(token)) {
+        if (net.numeric.indexOf(token) === -1 && net.alphaNorm !== token) return -1;
+        continue;
+      }
+      if (net.alphaNorm.indexOf(token) !== -1 || net.opsNorm.indexOf(token) !== -1) continue;
+      if (net.iso === token) continue;
+      if (net.countryWords.some(function (w) { return w.indexOf(token) === 0; })) continue;
+      if (net.countryAliases.some(function (a) { return a.indexOf(token) === 0; })) continue;
+      return -1;
+    }
+    if (qDigits) {
+      if (net.numeric === q) return 0;
+      if (net.numeric.indexOf(q) === 0) return 1;
+      return 2;
+    }
+    if (net.alphaNorm === q) return 0;
+    if (net.alphaNorm.indexOf(q) === 0) return 1;
+    if (net.alphaNorm.indexOf(q) !== -1 || net.opsNorm.indexOf(q) !== -1) return 2;
+    if (net.iso === q) return 1;
+    return 3;
+  }
+
+  function renderSearch(rawQuery) {
+    const index = picker.index;
+    const body = pickerEl.body;
+    const q = normalizeText(rawQuery);
+    const tokens = q.split(/\s+/).filter(Boolean);
+    const qDigits = /^[0-9]+$/.test(q);
+    clearNode(body);
+    pickerEl.foot.hidden = true;
+
+    const countryBuckets = [[], [], []];
+    index.countries.forEach(function (c) {
+      const score = scoreCountry(c, q);
+      if (score >= 0) countryBuckets[score].push(c);
+    });
+    const countryTotal = countryBuckets[0].length + countryBuckets[1].length + countryBuckets[2].length;
+    const countries = countryBuckets[0].concat(countryBuckets[1], countryBuckets[2]).slice(0, PICKER_MAX_COUNTRIES);
+
+    const netMatches = [];
+    index.networks.forEach(function (net, idx) {
+      const score = scoreNetwork(net, tokens, q, qDigits);
+      if (score < 0) return;
+      const popular = POPULAR_ISOS.indexOf(net.countryIso);
+      netMatches.push({ net: net, score: score, rank: popular < 0 ? POPULAR_ISOS.length : popular, idx: idx });
+    });
+    const networkTotal = netMatches.length;
+    netMatches.sort(function (a, b) {
+      return (a.score - b.score) || (a.rank - b.rank) || (a.idx - b.idx);
+    });
+    const networks = netMatches.slice(0, PICKER_MAX_NETWORKS).map(function (m) { return m.net; });
+
+    if (countryTotal === 0 && networkTotal === 0) {
+      const trimmed = rawQuery.trim();
+      body.appendChild(buildEmptyState(
+        'No matches',
+        'Nothing matches "' + trimmed + '". Try a country name, carrier, or MCC/MNC code like 262 or 310260.',
+        searchIcon('', '2'),
+        true
+      ));
+      body.scrollTop = 0;
+      announce('No matches');
+      return;
+    }
+
+    const frag = document.createDocumentFragment();
+    if (countries.length) {
+      frag.appendChild(makeEl('div', 'picker-section-title', countryTotal === 1 ? 'Country' : 'Countries'));
+      const clist = makeEl('div', 'picker-list');
+      countries.forEach(function (c) { clist.appendChild(buildCountryRow(c)); });
+      frag.appendChild(clist);
+    }
+    if (networks.length) {
+      frag.appendChild(makeEl('div', 'picker-section-title', 'Carriers'));
+      const nlist = makeEl('div', 'picker-list');
+      networks.forEach(function (net) {
+        nlist.appendChild(buildCarrierRow(net, net.countryName + ' · ' + net.numeric, false));
+      });
+      frag.appendChild(nlist);
+    }
+    body.appendChild(frag);
+    body.scrollTop = 0;
+    announce((countryTotal + networkTotal) + ' results');
+  }
+
+  function clearViewAnim() {
+    if (picker.viewTimer) {
+      clearTimeout(picker.viewTimer);
+      picker.viewTimer = null;
+    }
+    if (pickerEl.sheet) pickerEl.sheet.classList.remove('view-forward', 'view-back');
+  }
+
+  function triggerViewAnim(dir) {
+    clearViewAnim();
+    if (!pickerEl.sheet || prefersReducedMotion()) return;
+    // Restart cleanly if the same direction runs twice in a row.
+    void pickerEl.sheet.offsetWidth;
+    pickerEl.sheet.classList.add(dir === 'back' ? 'view-back' : 'view-forward');
+    picker.viewTimer = setTimeout(function () {
+      picker.viewTimer = null;
+      if (pickerEl.sheet) pickerEl.sheet.classList.remove('view-forward', 'view-back');
+    }, 340);
+  }
+
+  function renderPicker(viewAnim) {
+    clearViewAnim();
+    const raw = pickerEl.search.value;
+    const q = raw.trim();
+    pickerEl.clear.hidden = raw.length === 0;
+    if (q) {
+      renderSearch(q);
+    } else if (picker.country) {
+      renderCountry(picker.country);
+    } else {
+      renderHome();
+    }
+    if (viewAnim) triggerViewAnim(viewAnim);
+  }
+
+  function focusPickerSearch() {
+    try { pickerEl.search.focus({ preventScroll: true }); } catch (_) { pickerEl.search.focus(); }
+  }
+
+  function openPicker(target) {
+    if (!picker.ready || !picker.index || !pickerEl.root || !pickerEl.sheet) return;
+    if (picker.open || picker.closing) return;
+    const trigger = target === 0 ? pickerEl.pick0 : pickerEl.pick1;
+    if (!trigger || trigger.disabled) return;
+    if (picker.searchTimer) { clearTimeout(picker.searchTimer); picker.searchTimer = null; }
+    picker.target = target;
+    picker.trigger = trigger;
+    picker.country = null;
+    picker.dragging = false;
+    pickerEl.sub.textContent = target === 0 ? 'SIM 1' : 'SIM 2';
+    pickerEl.search.value = '';
+    pickerEl.clear.hidden = true;
+    picker.open = true;
+    picker.closing = false;
+    pickerEl.root.style.removeProperty('--picker-drag');
+    pickerEl.root.classList.remove('is-open', 'is-dragging');
+    pickerEl.sheet.style.transform = '';
+    pickerEl.root.removeAttribute('inert');
+    pickerEl.root.setAttribute('aria-hidden', 'false');
+    setBackgroundInert(true);
+    document.documentElement.classList.add('picker-open');
+    if (pickerEl.body) pickerEl.body.style.paddingBottom = '';
+    renderPicker();
+    lockPickerSize();
+    // Commit the closed/offscreen state, then animate in on the next frames.
+    // No focus() on the search input: popping the IME with KernelSU's WebView
+    // inset padding resizes/reflows mid-animation and leaves the nav bar opaque.
+    void pickerEl.sheet.offsetHeight;
+    function revealPicker() {
+      if (!picker.open || picker.closing) return;
+      pickerEl.root.classList.add('is-open');
+      // Focus only once visible (visibility:hidden elements cannot take focus).
+      try { pickerEl.sheet.focus({ preventScroll: true }); } catch (_) {}
+    }
+    if (prefersReducedMotion()) {
+      revealPicker();
+    } else {
+      requestAnimationFrame(function () {
+        requestAnimationFrame(revealPicker);
+      });
+    }
+    // Route the system back gesture/button to the picker via WebView history.
+    if (window.history && typeof window.history.pushState === 'function') {
+      try {
+        window.history.pushState({ csPicker: true }, '');
+        picker.historyPushed = true;
+      } catch (_) {
+        picker.historyPushed = false;
+      }
+    }
+  }
+
+  function finishPickerClosed() {
+    picker.closing = false;
+    picker.open = false;
+    picker.dragging = false;
+    clearViewAnim();
+    unlockPickerSize();
+    if (pickerEl.root) pickerEl.root.classList.remove('is-typing');
+    document.documentElement.classList.remove('picker-open');
+    setBackgroundInert(false);
+    pickerEl.root.setAttribute('aria-hidden', 'true');
+    pickerEl.root.setAttribute('inert', '');
+    if (picker.searchTimer) { clearTimeout(picker.searchTimer); picker.searchTimer = null; }
+    const pushed = picker.historyPushed;
+    picker.historyPushed = false;
+    const fromPop = picker.closingFromPop;
+    picker.closingFromPop = false;
+    if (pushed && !fromPop && window.history && typeof window.history.back === 'function') {
+      try { window.history.back(); } catch (_) {}
+    }
+    const trigger = picker.trigger;
+    picker.trigger = null;
+    if (trigger && !trigger.disabled && typeof trigger.focus === 'function') {
+      try { trigger.focus({ preventScroll: true }); } catch (_) { trigger.focus(); }
+    }
+  }
+
+  function closePicker() {
+    if (!picker.open || picker.closing) return;
+    picker.closing = true;
+    picker.dragging = false;
+    pickerEl.root.classList.remove('is-open', 'is-dragging');
+    pickerEl.root.style.removeProperty('--picker-drag');
+    if (pickerEl.sheet) pickerEl.sheet.style.transform = '';
+    finishPickerClosed();
+  }
+
+  function setFieldValue(input, value) {
+    if (!input) return;
+    input.value = value;
+    let ev;
+    try {
+      ev = new Event('input', { bubbles: true });
+    } catch (_) {
+      ev = document.createEvent('Event');
+      ev.initEvent('input', true, true);
+    }
+    input.dispatchEvent(ev);
+  }
+
+  function applyNetworkProfile(net) {
+    const target = picker.target;
+    setFieldValue(target === 0 ? el.s0num : el.s1num, net.numeric);
+    setFieldValue(target === 0 ? el.s0iso : el.s1iso, net.iso);
+    setFieldValue(target === 0 ? el.s0alpha : el.s1alpha, net.alpha);
+    closePicker();
+  }
+
+  function applyCountryMccOnly() {
+    const c = picker.country;
+    if (!c || !c.primaryMcc) return;
+    const target = picker.target;
+    setFieldValue(target === 0 ? el.s0num : el.s1num, c.primaryMcc);
+    setFieldValue(target === 0 ? el.s0iso : el.s1iso, c.iso);
+    closePicker();
+  }
+
+  function openCountry(c) {
+    if (!c) return;
+    picker.country = c;
+    pickerEl.search.value = '';
+    pickerEl.clear.hidden = true;
+    renderPicker('forward');
+    const back = document.getElementById('pickerBack');
+    if (back && typeof back.focus === 'function') {
+      try { back.focus({ preventScroll: true }); } catch (_) { back.focus(); }
+    }
+  }
+
+  function goBackToHome() {
+    const previousIso = picker.country ? picker.country.iso : '';
+    picker.country = null;
+    renderPicker('back');
+    if (!previousIso) return;
+    const rows = pickerEl.body.querySelectorAll('.country-row');
+    for (let i = 0; i < rows.length; i++) {
+      if (rows[i].getAttribute('data-iso') === previousIso) {
+        try { rows[i].focus(); } catch (_) {}
+        break;
+      }
+    }
+  }
+
+  function onPickerSearchInput() {
+    pickerEl.clear.hidden = pickerEl.search.value.length === 0;
+    if (picker.searchTimer) clearTimeout(picker.searchTimer);
+    picker.searchTimer = setTimeout(function () {
+      picker.searchTimer = null;
+      renderPicker();
+    }, 70);
+  }
+
+  function initPicker() {
+    try {
+      const data = getProfileData();
+      if (!data || !pickerEl.root || !pickerEl.sheet || !pickerEl.search || !pickerEl.body || !pickerEl.pick0 || !pickerEl.pick1) {
+        return;
+      }
+      picker.index = buildProfileIndex(data);
+      if (picker.index.total === 0) return;
+      picker.ready = true;
+      pickerEl.pick0.hidden = false;
+      pickerEl.pick1.hidden = false;
+      updateSim2Disabled();
+    } catch (_) {
+      picker.ready = false;
+      picker.index = null;
+      if (pickerEl.pick0) pickerEl.pick0.hidden = true;
+      if (pickerEl.pick1) pickerEl.pick1.hidden = true;
+    }
+  }
+
+  if (pickerEl.root) {
+    pickerEl.root.addEventListener('click', function (ev) {
+      if (ev.target === pickerEl.root || ev.target === pickerEl.scrim) closePicker();
+    });
+  }
+  document.addEventListener('keydown', function (ev) {
+    if (!picker.open || picker.closing) return;
+    if (ev.key === 'Escape' || ev.key === 'Esc') {
+      ev.preventDefault();
+      closePicker();
+      return;
+    }
+    if (ev.key === 'Tab') {
+      const list = pickerFocusables();
+      if (!list.length) {
+        ev.preventDefault();
+        try { pickerEl.sheet.focus({ preventScroll: true }); } catch (_) {}
+        return;
+      }
+      const active = document.activeElement;
+      const idx = Array.prototype.indexOf.call(list, active);
+      if (ev.shiftKey) {
+        if (idx <= 0) {
+          ev.preventDefault();
+          try { list[list.length - 1].focus({ preventScroll: true }); } catch (_) {}
+        }
+      } else if (idx === -1 || idx === list.length - 1) {
+        ev.preventDefault();
+        try { list[0].focus({ preventScroll: true }); } catch (_) {}
+      }
+    }
+  });
+  window.addEventListener('popstate', function () {
+    if (picker.open) {
+      picker.closingFromPop = true;
+      if (!picker.closing) closePicker();
+    }
+  });
+  window.addEventListener('resize', onPickerViewportResize, { passive: true });
+
+  // Swipe-down-to-dismiss from the grab handle / header on the mobile sheet.
+  (function initPickerDrag() {
+    const sheet = pickerEl.sheet;
+    if (!sheet || !sheet.addEventListener) return;
+    let pointerId = null;
+    let startY = 0;
+    let lastY = 0;
+    let lastT = 0;
+    let prevY = 0;
+    let prevT = 0;
+    let moved = false;
+
+    function isMobileSheet() {
+      return !(typeof window.matchMedia === 'function' && window.matchMedia('(min-width: 640px)').matches);
+    }
+
+    function onDown(ev) {
+      if (!picker.open || picker.closing || picker.dragging || pointerId !== null) return;
+      if (!isMobileSheet()) return;
+      if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+      const target = ev.target;
+      if (!target || typeof target.closest !== 'function') return;
+      if (target.closest('button, input, a, select, textarea, label')) return;
+      if (!target.closest('.picker-handle, .picker-head')) return;
+      pointerId = ev.pointerId;
+      startY = ev.clientY;
+      lastY = ev.clientY;
+      prevY = ev.clientY;
+      lastT = prevT = Date.now();
+      moved = false;
+      try { sheet.setPointerCapture(pointerId); } catch (_) {}
+    }
+
+    function onMove(ev) {
+      if (pointerId === null || ev.pointerId !== pointerId) return;
+      let dy = ev.clientY - startY;
+      if (dy <= 0 && !moved) {
+        lastY = ev.clientY;
+        lastT = Date.now();
+        return;
+      }
+      if (Math.abs(ev.clientY - lastY) > 0) {
+        prevY = lastY;
+        prevT = lastT;
+        lastY = ev.clientY;
+        lastT = Date.now();
+      }
+      if (dy < 0) dy = dy * .25;
+      if (dy > 3) {
+        if (!moved) {
+          moved = true;
+          picker.dragging = true;
+          pickerEl.root.classList.add('is-dragging');
+        }
+        sheet.style.transform = 'translate3d(0,' + Math.round(dy) + 'px,0)';
+        const h = sheet.getBoundingClientRect().height || 1;
+        pickerEl.root.style.setProperty('--picker-drag', String(Math.min(1, Math.max(0, dy / h))));
+        if (ev.cancelable) ev.preventDefault();
+      }
+    }
+
+    function onUp(ev) {
+      if (pointerId === null) return;
+      if (ev.pointerId !== pointerId && ev.type !== 'pointercancel') return;
+      try { sheet.releasePointerCapture(pointerId); } catch (_) {}
+      pointerId = null;
+      if (!moved) {
+        picker.dragging = false;
+        return;
+      }
+      const now = Date.now();
+      const dy = Math.max(0, ev.clientY - startY);
+      const recentV = (now - lastT < 120 && lastT > prevT) ? (lastY - prevY) / Math.max(1, lastT - prevT) : 0;
+      const height = sheet.getBoundingClientRect().height || 1;
+      const dismiss = ev.type !== 'pointercancel' && (dy > height * .22 || recentV > .65);
+      picker.dragging = false;
+      pickerEl.root.classList.remove('is-dragging');
+      pickerEl.root.style.removeProperty('--picker-drag');
+      if (dismiss) {
+        // Keep the finger offset as the transition start, then close normally.
+        sheet.style.transform = 'translate3d(0,' + Math.round(dy) + 'px,0)';
+        void sheet.offsetHeight;
+        closePicker();
+      } else {
+        sheet.style.transform = '';
+      }
+    }
+
+    sheet.addEventListener('pointerdown', onDown, { passive: false });
+    sheet.addEventListener('pointermove', onMove, { passive: false });
+    sheet.addEventListener('pointerup', onUp);
+    sheet.addEventListener('pointercancel', onUp);
+  })();
+  if (pickerEl.close) pickerEl.close.addEventListener('click', closePicker);
+  if (pickerEl.manual) pickerEl.manual.addEventListener('click', closePicker);
+  if (pickerEl.mcc) pickerEl.mcc.addEventListener('click', applyCountryMccOnly);
+  if (pickerEl.search) pickerEl.search.addEventListener('input', onPickerSearchInput);
+  if (pickerEl.search) {
+    pickerEl.search.addEventListener('focus', function () {
+      if (pickerEl.root) pickerEl.root.classList.add('is-typing');
+    });
+    pickerEl.search.addEventListener('blur', function () {
+      if (pickerEl.root) pickerEl.root.classList.remove('is-typing');
+    });
+  }
+  if (pickerEl.clear) {
+    pickerEl.clear.addEventListener('click', function () {
+      pickerEl.search.value = '';
+      pickerEl.clear.hidden = true;
+      if (picker.searchTimer) { clearTimeout(picker.searchTimer); picker.searchTimer = null; }
+      renderPicker();
+      focusPickerSearch();
+    });
+  }
+  if (pickerEl.pick0) pickerEl.pick0.addEventListener('click', function () { openPicker(0); });
+  if (pickerEl.pick1) pickerEl.pick1.addEventListener('click', function () { openPicker(1); });
+  initPicker();
+
+  el.same.addEventListener('change', function () {
+    updateOperatorField();
+    updateSim2Disabled();
+  });
+
+  ['s0num', 's0iso', 's1num', 's1iso'].forEach(function (id) {
+    el[id].addEventListener('input', function () {
+      if (id === 's0num' || id === 's1num') {
+        el[id].value = el[id].value.replace(/[^0-9]/g, '');
+      } else {
+        el[id].value = el[id].value.replace(/[^a-zA-Z]/g, '').toLowerCase();
+      }
+    });
+  });
+
+  el.spoofCarrierName.addEventListener('change', updateOperatorField);
+  updateOperatorField();
+
+  el.saveBtn.addEventListener('click', save);
+  el.applyBtn.addEventListener('click', applyNow);
+  el.refreshBtn.addEventListener('click', function () {
+    if (isBusy) return;
+    setMessage('');
+    refresh(true).catch(function (err) {
+      setMessage(err.message || String(err), 'warn');
+    });
+  });
+
+  refresh(false).catch(function (err) {
+    el.heroTitle.textContent = 'Unavailable';
+    el.heroSub.textContent = 'Could not read module status.';
+    setMessage(err.message || String(err), 'warn');
+  });
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+
+  function syncThemeColor() {
+    var meta = document.getElementById('themeColor');
+    if (!meta) return;
+    var rootStyle = getComputedStyle(document.documentElement);
+    var color = (rootStyle.getPropertyValue('--surface') || '').trim();
+    if (!color) {
+      color = getComputedStyle(document.body).backgroundColor;
+    }
+    if (color) meta.setAttribute('content', color);
+  }
+
+  syncThemeColor();
+  requestAnimationFrame(syncThemeColor);
+  var scheme = window.matchMedia('(prefers-color-scheme: dark)');
+  if (scheme && typeof scheme.addEventListener === 'function') {
+    scheme.addEventListener('change', syncThemeColor);
+  }
+})();
+</script>
+</body>
+</html>

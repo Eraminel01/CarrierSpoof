@@ -1,0 +1,3 @@
+# Pinned SHA-256 of the CarrierSpoof release signing certificate.
+# hook/build-hook.sh refuses to publish an APK signed by any other key.
+613c31e02361dd3d09c29283c7eba1208266ca942346db637e2303939ff3411c
